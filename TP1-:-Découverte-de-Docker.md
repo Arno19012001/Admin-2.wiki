@@ -8,6 +8,14 @@ Date de réalisation : 6/02/2025
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
 
+Lorsque vous exécutez la commande docker run hello-world, Docker va tenter de récupérer une image appelée hello-world depuis le registre Docker Hub, s'il ne l'a pas encore téléchargée. Si l'image n'est pas présente localement, Docker la télécharge automatiquement.
+
+Une fois l'image téléchargée (ou si elle est déjà présente sur votre machine), Docker crée un conteneur basé sur cette image et l'exécute. Cette image hello-world est une image très simple qui contient un programme qui affiche un message de confirmation dans le terminal.
+
+Le message contient des informations sur Docker, comme une confirmation que Docker fonctionne correctement sur votre système. Cela peut inclure des détails sur la version de Docker, un message de bienvenue, ainsi que des instructions supplémentaires pour tester si Docker est installé correctement.
+
+En résumé, cette commande sert à vérifier que Docker est bien installé et fonctionnel en lançant un conteneur qui affiche un message de test.
+
 ### 1.2.  Observer un container
 
 
