@@ -27,6 +27,32 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 5. Quelle commande le container a-t-il exécuté? 
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
 
+Lorsque vous exécutez la commande docker container ls -a, vous obtenez une liste de tous les conteneurs, qu'ils soient en cours d'exécution ou non. Voici comment interpréter les informations pour le conteneur hello-world que vous avez précédemment lancé :
+
+1. Identifiant du conteneur
+L'identifiant du conteneur est une chaîne unique de caractères générée par Docker pour identifier le conteneur. Il est généralement une version abrégée du hash du conteneur, et il apparaîtra dans la première colonne de la sortie de la commande docker container ls -a.
+
+2. Nom du conteneur
+Le nom du conteneur est une étiquette que Docker attribue automatiquement ou que vous pouvez définir manuellement. Dans le cas du conteneur hello-world, il aura probablement un nom généré automatiquement, comme adoring_moser (ou quelque chose de similaire, car Docker attribue souvent des noms mignons ou amusants automatiquement).
+
+3. État du conteneur
+L'état du conteneur indique s'il est en cours d'exécution ou arrêté. Après avoir exécuté hello-world, l'état sera probablement "Exited" avec un code de sortie 0, indiquant que le conteneur a terminé son exécution correctement. Cela peut apparaître sous la colonne "STATUS" et ressembler à quelque chose comme : "Exited (0) 2 minutes ago".
+
+4. Nom de l'image
+Le nom de l'image utilisée pour créer le conteneur sera hello-world. Cette image provient du registre public Docker Hub. Si vous vous souvenez bien du point 1.1, l'image a été téléchargée depuis Docker Hub lorsque vous avez exécuté la commande docker run hello-world.
+
+5. Commande exécutée par le conteneur
+La commande exécutée par le conteneur sera également affichée dans la sortie de docker container ls -a. Pour l'image hello-world, elle exécutera un programme simple qui affiche le message de test et termine son exécution. Cela apparaîtra sous la colonne "COMMAND", et il peut être mentionné comme /hello, ou simplement un programme qui s'exécute et termine rapidement.
+
+6. Interface graphique Docker Desktop
+Si vous avez installé Docker Desktop, vous pouvez retrouver toutes ces informations dans l'interface graphique. Pour ce faire :
+
+Ouvrez Docker Desktop.
+Allez dans l'onglet "Containers / Apps" qui vous montre la liste des conteneurs.
+Vous verrez une liste des conteneurs, y compris celui que vous venez de lancer.
+Vous pourrez y voir l'identifiant du conteneur, son état (exécuté ou arrêté), le nom du conteneur, l'image utilisée, et d'autres informations, comme la commande exécutée.
+L'interface graphique de Docker Desktop facilite la gestion des conteneurs et permet de voir ces informations sans avoir besoin de passer par la ligne de commande.
+
 ### 1.3. Les images 
 
 1. Quelles informations voyez-vous?  Quel est le lien avec ce que vous avez observé auparavant? 
