@@ -8,16 +8,13 @@ Date de réalisation : 6/02/2025
 
 Pouvez-vous expliquer avec vos mots ce qui s'est passé suite à l'exécution de cette commande? 
 
-Lorsque vous exécutez la commande docker run hello-world, Docker va tenter de récupérer une image appelée hello-world depuis le registre Docker Hub, s'il ne l'a pas encore téléchargée. Si l'image n'est pas présente localement, Docker la télécharge automatiquement.
+Lorsqu'on exécute la commande `docker run hello-world`, Docker va tenter de récupérer une image appelée hello-world depuis Docker Hub, s'il ne l'a pas encore téléchargée. Si l'image n'est pas présente localement, Docker la télécharge automatiquement.
 
-Une fois l'image téléchargée (ou si elle est déjà présente sur votre machine), Docker crée un conteneur basé sur cette image et l'exécute. Cette image hello-world est une image très simple qui contient un programme qui affiche un message de confirmation dans le terminal.
-
-Le message contient des informations sur Docker, comme une confirmation que Docker fonctionne correctement sur votre système. Cela peut inclure des détails sur la version de Docker, un message de bienvenue, ainsi que des instructions supplémentaires pour tester si Docker est installé correctement.
+Une fois l'image téléchargée, Docker crée un conteneur basé sur cette image et l'exécute. Cette image hello-world est très simple car elle contient un programme qui affiche juste un message de confirmation dans le terminal.
 
 En résumé, cette commande sert à vérifier que Docker est bien installé et fonctionnel en lançant un conteneur qui affiche un message de test.
 
 ### 1.2.  Observer un container
-
 
 Retrouvez les informations suivantes sur le container lancé précédemment : 
 1. Quel est son identifiant ? 
@@ -27,19 +24,19 @@ Retrouvez les informations suivantes sur le container lancé précédemment :
 5. Quelle commande le container a-t-il exécuté? 
 6. Si vous avez installer Docker Desktop, pouvez-vous retrouver ces mêmes informations dans l'interface graphique? 
 
-Lorsque vous exécutez la commande docker container ls -a, vous obtenez une liste de tous les conteneurs, qu'ils soient en cours d'exécution ou non. Voici comment interpréter les informations pour le conteneur hello-world que vous avez précédemment lancé :
+Lorsqu'on exécute la commande `docker container ls -a`, on obtient une liste de tous les conteneurs, qu'ils soient en cours d'exécution ou non. Voici comment interpréter les informations pour le conteneur hello-world qu'on a précédemment lancé :
 
 1. Identifiant du conteneur
-L'identifiant du conteneur est une chaîne unique de caractères générée par Docker pour identifier le conteneur. Il est généralement une version abrégée du hash du conteneur, et il apparaîtra dans la première colonne de la sortie de la commande docker container ls -a.
+L'identifiant du conteneur est une chaîne unique de caractères générée par Docker pour identifier le conteneur. Il est généralement une version abrégée du hash du conteneur, et il apparaîtra dans la première colonne de la sortie de la commande `docker container ls -a`.
 
 2. Nom du conteneur
-Le nom du conteneur est une étiquette que Docker attribue automatiquement ou que vous pouvez définir manuellement. Dans le cas du conteneur hello-world, il aura probablement un nom généré automatiquement, comme adoring_moser (ou quelque chose de similaire, car Docker attribue souvent des noms mignons ou amusants automatiquement).
+Le nom du conteneur est une étiquette que Docker attribue automatiquement ou que vous pouvez définir manuellement. Dans le cas du conteneur hello-world, il aura probablement un nom généré automatiquement, comme 'adoring_moser' (ou quelque chose de similaire).
 
 3. État du conteneur
-L'état du conteneur indique s'il est en cours d'exécution ou arrêté. Après avoir exécuté hello-world, l'état sera probablement "Exited" avec un code de sortie 0, indiquant que le conteneur a terminé son exécution correctement. Cela peut apparaître sous la colonne "STATUS" et ressembler à quelque chose comme : "Exited (0) 2 minutes ago".
+L'état du conteneur indique s'il est en cours d'exécution ou arrêté. Après avoir exécuté hello-world, l'état sera "Exited" avec un code de sortie 0, indiquant que le conteneur a terminé son exécution correctement.
 
 4. Nom de l'image
-Le nom de l'image utilisée pour créer le conteneur sera hello-world. Cette image provient du registre public Docker Hub. Si vous vous souvenez bien du point 1.1, l'image a été téléchargée depuis Docker Hub lorsque vous avez exécuté la commande docker run hello-world.
+Le nom de l'image utilisée pour créer le conteneur sera hello-world. Cette image provient du registre public Docker Hub.
 
 5. Commande exécutée par le conteneur
 La commande exécutée par le conteneur sera également affichée dans la sortie de docker container ls -a. Pour l'image hello-world, elle exécutera un programme simple qui affiche le message de test et termine son exécution. Cela apparaîtra sous la colonne "COMMAND", et il peut être mentionné comme /hello, ou simplement un programme qui s'exécute et termine rapidement.
