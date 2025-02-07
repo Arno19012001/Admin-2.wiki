@@ -56,49 +56,18 @@ L'interface graphique de Docker Desktop facilite la gestion des conteneurs et pe
 2. Comparez l'output de cette commande avec la vue correspondante de l'interface graphique.  
 3. Essayez de trouver la commande qui vous permettra de supprimer cette image.  C'est une bonne idée de ne pas conserver les images non utilisées sur votre système de fichiers : même avec la mutualisation de couches, elles prennent de l'espace sur le disque!
 
-Lorsque vous tapez la commande docker image ls, vous obtenez une liste de toutes les images Docker présentes sur votre machine. Voici un aperçu des informations que vous verrez et leur lien avec ce que vous avez observé précédemment.
+Lorsque vous tapez la commande `docker image ls`, vous obtenez une liste de toutes les images Docker présentes sur votre machine. Voici un aperçu des informations que vous verrez et leur lien avec ce que vous avez observé précédemment.
 
-Informations visibles dans docker image ls
-La commande docker image ls affiche les informations suivantes :
+* REPOSITORY : Le nom de l'image. Dans ce cas, pour l'image hello-world, cela sera hello-world.
+* TAG : La version de l'image. Par défaut, si aucune version spécifique n'est précisée lors du téléchargement ou de la création de l'image, le tag sera latest. Pour l'image hello-world, ce sera probablement latest.
+* IMAGE ID : L'identifiant unique de l'image. C'est un hash unique associé à l'image téléchargée.
+* CREATED : La date et l'heure de création de l'image. Par exemple, l'image hello-world a probablement été créée il y a peu de temps.
+* SIZE : La taille de l'image, qui indique l'espace qu'elle occupe sur votre disque dur. L'image hello-world est relativement petite.
 
-REPOSITORY : Le nom de l'image. Dans ce cas, pour l'image hello-world, cela sera hello-world.
-TAG : La version de l'image. Par défaut, si aucune version spécifique n'est précisée lors du téléchargement ou de la création de l'image, le tag sera latest. Pour l'image hello-world, ce sera probablement latest.
-IMAGE ID : L'identifiant unique de l'image. C'est un hash unique associé à l'image téléchargée.
-CREATED : La date et l'heure de création de l'image. Par exemple, l'image hello-world a probablement été créée il y a peu de temps.
-SIZE : La taille de l'image, qui indique l'espace qu'elle occupe sur votre disque dur. L'image hello-world est relativement petite.
-Lien avec ce que vous avez observé précédemment
-L'image hello-world que vous avez téléchargée avec la commande docker run hello-world est maintenant listée dans la sortie de docker image ls.
-Elle fait partie des images disponibles localement et peut être réutilisée pour lancer de nouveaux conteneurs sans avoir à la télécharger à nouveau.
-Comparaison avec l'interface graphique
-Dans Docker Desktop, l'onglet "Images" affichera des informations similaires :
+L'interface graphique affiche les mêmes informations que dans le terminal.
 
-Nom de l'image : Vous verrez hello-world dans la liste.
-Tag : Le tag latest sera également visible.
-Taille : La taille de l'image sera indiquée dans l'interface graphique.
-Date de création : Vous pourrez voir quand l'image a été téléchargée ou créée, bien que cela soit souvent plus simple à observer dans la ligne de commande. L'interface graphique permet également d'interagir avec les images, comme les supprimer ou en tirer de nouveaux conteneurs, de manière visuelle.
-Supprimer l'image
-Si vous voulez supprimer l'image hello-world pour libérer de l'espace disque, vous pouvez utiliser la commande suivante :
-
-bash
-Copier
-docker image rm hello-world
-Cette commande va supprimer l'image hello-world de votre machine locale. Si vous avez encore des conteneurs qui utilisent cette image, Docker vous demandera d'abord de les supprimer ou de les arrêter. Vous pouvez aussi forcer la suppression avec l'option -f (mais à utiliser avec précaution) :
-
-bash
-Copier
-docker image rm -f hello-world
-Conseils de gestion des images Docker
-Supprimer les images inutilisées : Pour éviter de remplir votre disque avec des images dont vous n'avez plus besoin, vous pouvez régulièrement nettoyer les images inutilisées.
-Commandes pratiques :
-Pour supprimer toutes les images non utilisées par des conteneurs actifs :
-bash
-Copier
-docker image prune
-Pour supprimer toutes les images non utilisées, y compris celles non associées à des conteneurs arrêtés :
-bash
-Copier
-docker image prune -a
-Ces commandes vous aident à garder votre espace disque sous contrôle, en supprimant les images et les conteneurs qui ne sont plus nécessaires. 
+Si vous voulez supprimer l'image hello-world pour libérer de l'espace disque, vous pouvez utiliser la commande suivante : `docker image rm hello-world`.
+Cette commande va supprimer l'image hello-world de votre machine locale. Si vous avez encore des conteneurs qui utilisent cette image, Docker vous demandera d'abord de les supprimer ou de les arrêter. Vous pouvez aussi forcer la suppression avec l'option -f (mais à utiliser avec précaution).
 
 ## 2. Utiliser un container
 
