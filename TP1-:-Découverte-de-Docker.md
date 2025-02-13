@@ -133,6 +133,21 @@ Le container à le port 80 ouvert et ce port est lié au port 80 de l'hote.
 Documentez ici la réalisation des exercices, via des explications et des snapshots. 
 ### 4.1. Démarrer un serveur Web Apache
 
+Je commence par exécuter la commande `docker run -p8080:80 --name mon-apache httpd` qui créé un container à partir de l'image `httpd` avec le nom `mon-apache` et lie le port 80 du container au port 8080 de la machine hôte.
+Le container s'est lancé correctement et on peut le vérifier en accédant à `localhost:8080`.
+
+![image](https://github.com/user-attachments/assets/92a12997-fda1-4f73-9f0d-1207c9b50ee9)
+![image](https://github.com/user-attachments/assets/a3b92979-0628-41ed-a5d2-3c425b583ecd)
+
+Pour modifier la page par défaut de apache, il faut exécuter un terminal interactif avec le container. Pour ce faire j'ai exécuter la commande `docker exec -it mon-apache /bin/bash`. Une fois dans le terminal de mon container, j'ai exécuté `apt update` et ` apt install -y nano net-tools` pour avoir les outils nécessaire à la configuration de apache. Ensuite, pour trouver l'emplacement des fichiers html, j'ai fait `apachectl -S` qui m'a renvoyé cela.
+
+![image](https://github.com/user-attachments/assets/ef2f43d0-7ec1-427d-a89d-4e5da2396df1)
+
+On peut voir `Main DocumentRoot: "/usr/local/apache2/htdocs"` qui est le répertoire contenant les différentes pages html. J'ai par la suite remplacé le fichier index.html actuel par le miens. Ce qui donne ceci.
+
+![image](https://github.com/user-attachments/assets/e1714f1b-a579-4bf0-9077-fc71fd1fef26)
+
+Après cela, j'ai créé une image à partir de ces documents : 
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
