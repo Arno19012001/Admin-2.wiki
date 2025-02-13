@@ -74,23 +74,50 @@ Cette commande va supprimer l'image hello-world de votre machine locale. Si vous
 ### 2.1. Interagir avec un container
 
 1. A quoi servent les options ```i``` et ```t```dans la commande ci-dessus? 
+
+`i` garde le stdin du container ouvert pour permettre une interaction avec lui et `t` ouvre un terminal virtuel pour interagir avec le container
+
 2. Chaque container Docker est destiné à exécuter une commande unique.  Quelle est-elle dans ce cas-ci? 
-3. Dans le container, quels sont les processus présents?  Et leurs PIDs? 
+
+Ici c'est le processus bash de ubuntu qui est exécuté.
+
+3. Dans le container, quels sont les processus présents?  Et leurs PIDs?
+
+# ps -A
+    PID TTY          TIME CMD
+      1 pts/0    00:00:00 bash
+      9 pts/1    00:00:00 sh
+     17 pts/1    00:00:00 ps
+ 
 4. Avec quel utilisateur êtes-vous loggé? 
+
+root
+
 5. Votre container a-t'il accès à Internet?  Qui est son résolveur? 
+
+
 
 ### 2.2. Inspecter un container
 
 
 1. Chaque container dispose d'une interface réseau.  Quelle est l'adresse **IP** de l'interface de votre container? 
+
+"IPAddress": "172.17.0.2"
+
 2.  Votre container a-t'il des **ports** ouverts?  
 
+Non
 
 ### 2.3. Faire tourner un service dans un container
 
 
 
 - Qu'avez-vous observé au niveau des "ports" ?  Expliquez et illustrez votre réponse avec des screenshots. 
+
+Le container à le port 80 ouvert et ce port est lié au port 80 de l'hote.
+
+![image](https://github.com/user-attachments/assets/08d6c7b7-9d5a-4761-962f-9cb8068d7273)
+![image](https://github.com/user-attachments/assets/9110bf4d-cd5e-4cf7-91aa-dd7cec03840e)
 
 
 ## 3. Construire des images
