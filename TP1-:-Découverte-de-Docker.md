@@ -147,11 +147,29 @@ On peut voir `Main DocumentRoot: "/usr/local/apache2/htdocs"` qui est le répert
 
 ![image](https://github.com/user-attachments/assets/e1714f1b-a579-4bf0-9077-fc71fd1fef26)
 
-Après cela, j'ai créé une image à partir de ces documents : 
+Après cela, j'ai créé une image à partir de ces documents : [docs apache](https://github.com/Arno19012001/Admin-2/tree/main/tp1/apache)
+Pour ce faire, j'ai exécuté la commande `docker build -t image-apache .` dans le répertoire contenant ces fichiers. On peut vérifier la création de l'image en exécutant `docker image ls` : 
+
+![image](https://github.com/user-attachments/assets/cb37919d-742d-4a7d-a0f0-b4094b11fe4f)
+
+Pour créer un container à partir de notre nouvelle image, il faut faire `docker run -p8080:80 --name mon-apache2 image-apache` et on peut vérifier son lancement en accédant à `localhost:8080`.
 
 ### 4.2. Lancer un résolveur Bind dans un container Docker
 
+Après l'installation de l'image `ubuntu/bind9` et le lancement d'un container, j'ai testé le serveur DNS avec `nslookup google.com 127.0.0.1`
+
+![image](https://github.com/user-attachments/assets/f4264178-8121-4402-a6c8-5987051cbdae)
+
+Pour transformer notre résolveur en forwarder DNS vers 8.8.8.8, il faut commencer par télécharger les mises à jour et quelques outils utiles avec `apt update && apt install -y nano dnsutils net-tools`. Ensuite, il faut modifier le fichier `/etc/bind/named.conf.options` pour que le champ "forwarders" soit comme suit.
+
+![image](https://github.com/user-attachments/assets/286c6331-bbad-4378-9885-5940cc0739c8)
+
+
+
 1. Quelle configuration avez-vous effectuée au niveau des ports ? 
+
+Pour lancer le container, j'ai effectué la commande `docker run -p53:53/udp -p53:53/tcp --name bind ubuntu/bind9` pour ouvrir deux ports sur la machine hôte car un serveur DNS peut fonctionner en udp comme en tcp.
+
 2. Qu'avez-vous observé dans la trace Wireshark qui prouve que la configuration est correcte?  Illustrez avec un screenshot de la capture. 
 
 ### 4.3. Container avec script Python
