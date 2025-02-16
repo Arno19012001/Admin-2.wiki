@@ -1,7 +1,8 @@
 # TP2 : Suite de la découverte de Docker
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs : Arno Stärkel, Clément Vier, Liam Gerard
+
+Date de réalisation : 6/02/2025
 
 ## 1. Les volumes Docker
 
