@@ -17,7 +17,20 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 - [ ] Créer un utilisateur avec des droits restreints ==> ```sudo adduser nouveau```
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root``` ==>  ```sudo nano /etc/ssh/sshd_config``` ==> modifier ```PermitRootLogin no```
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)  ==>  ```sudo apt install ufw``` afin d'installer 'ufw' ==> ```sudo ufw allow 'numéro de port'``` pour autoriser les connections sur ce port ==> ```sudo ufw enable``` afin d'activer le pare-feu ==> on peut utiliser ```sudo ufw status``` pour vérifier que les ports soient bien ouverts.
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre). Copié collé de la config présente sur OVH dans les règles JAIL pour le service SSH.
+
+==> conffig a coller, attention à certains éléments présents 2 fois
+```[sshd]
+enabled = true
+port = ssh
+filter = sshd
+maxretry = 3
+findtime = 5m
+bantime  = 30m```
+
+
+Il faut ensuite créer un fichier pour stocker les logs  ==> ```sudo touch /var/log/auth.log```.
+Ensuite il faut redémarrer le système fail2ban ==> ```sudo systemctl restartfail2ban.service```. 
 
 
 ## 2. Mise en place de l'authentification SSH par clé
