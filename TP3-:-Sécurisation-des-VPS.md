@@ -20,17 +20,19 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre). Copié collé de la config présente sur OVH dans les règles JAIL pour le service SSH.
 
 ==> conffig a coller, attention à certains éléments présents 2 fois
-```[sshd]
+```
+[sshd]
 enabled = true
 port = ssh
 filter = sshd
 maxretry = 3
 findtime = 5m
-bantime  = 30m```
+bantime  = 30m
+```
 
 
-Il faut ensuite créer un fichier pour stocker les logs  ==> ```sudo touch /var/log/auth.log```.
-Ensuite il faut redémarrer le système fail2ban ==> ```sudo systemctl restartfail2ban.service```. 
+Il faut ensuite créer un fichier pour stocker les logs  ==> `sudo touch /var/log/auth.log`.
+Ensuite il faut redémarrer le système fail2ban ==> `sudo systemctl restartfail2ban.service`. 
 
 
 ## 2. Mise en place de l'authentification SSH par clé
