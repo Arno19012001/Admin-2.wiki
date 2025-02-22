@@ -31,7 +31,7 @@ bantime  = 30m
 ```
 
 
-Il faut ensuite créer un fichier pour stocker les logs  ==> `sudo touch /var/log/auth.log`.
+Il faut ensuite créer un fichier pour stocker les logs  ==> `sudo touch /var/log/auth.log`.  
 Ensuite il faut redémarrer le système fail2ban ==> `sudo systemctl restartfail2ban.service`. 
 
 
