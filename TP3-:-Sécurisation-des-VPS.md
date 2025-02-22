@@ -11,10 +11,11 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [ ] Mettre à jour le système d'exploitation
-- [ ] Modifier le port d'écoute SSH par défaut.  
-- [ ] Créer un utilisateur avec des droits restreints
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root```
+- [ ] Mettre à jour le système d'exploitation  ==> ```sudo apt update && sudo apt upgrade```
+- [ ] Modifier le port d'écoute SSH par défaut.  ==> ```sudo nano /etc/ssh/sshd_config```  ==> je modifie le port(ici 22, pour éviter de prendre un port 
+     déja utilisé, je choisis entre 49152 et 65535).  ==> reboot du service: ```sudo systemctl restart sshd```
+- [ ] Créer un utilisateur avec des droits restreints ==> ```sudo adduser nouveau```
+- [ ] Désactiver l'accès SSH de l'utilisateur ```root``` ==>  ```sudo nano /etc/ssh/sshd_config``` ==> modifier ```PermitRootLogin no```
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
