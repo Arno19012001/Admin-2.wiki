@@ -16,7 +16,7 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
      déja utilisé, je choisis entre 49152 et 65535).  ==> reboot du service: ```sudo systemctl restart sshd```
 - [ ] Créer un utilisateur avec des droits restreints ==> ```sudo adduser nouveau```
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root``` ==>  ```sudo nano /etc/ssh/sshd_config``` ==> modifier ```PermitRootLogin no```
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)  ==>  ```sudo apt install ufw``` afin d'installer 'ufw' ==> ```sudo ufw allow 'numéro de port'``` pour autoriser les connections sur ce port ==> ```sudo ufw enable``` afin d'activer le pare-feu ==> on peut utiliser ```sudo ufw status``` pour vérifier que les ports soient bien ouverts.
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
 
