@@ -37,6 +37,8 @@ Ensuite il faut redémarrer le système fail2ban ==> `sudo systemctl restartfail
 
 ## 2. Mise en place de l'authentification SSH par clé
 
+Pour mettre cela en place, nous avons commencé par générer une clé ssh, a l'aide de la commande `ssh-keygen`  
+
 Indiquez si cette étape est mise en place, et documentez vos commandes.  
 ## 3.  Prise en main du VPS
 
