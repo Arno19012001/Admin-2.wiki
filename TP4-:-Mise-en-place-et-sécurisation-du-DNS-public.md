@@ -26,11 +26,24 @@ m1-1.ephec-ti.be
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
+Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions. 
 
-Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+Le serveur est en mode résolveur pour l'instant et il écoute sur tous les ports 
+ 
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+
+1) l'interdiction de la récursion et de la mise en cache grâce à ```recursion no``` et ```allow-query-cache {none;}```
+2) requête acceptée depuis tout internet grâce à allow-query {any;}
+3) définition du serveur en tant que maître de la zone en lui indiquant le fichier de zone à utiliser : ```zone "m1-1.ephec-ti.be." {
+  type master;
+  file "/etc/bind/m1-1.zone";
+  allow-transfer {
+    none;
+  };
+};```
+
 - Pourquoi interdit-on la récursion ? 
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
