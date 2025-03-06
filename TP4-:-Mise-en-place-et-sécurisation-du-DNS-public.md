@@ -38,13 +38,15 @@ Le serveur est en mode résolveur pour l'instant et il écoute sur tous les port
 2) requête acceptée depuis tout internet grâce à ```allow-query {any;}```
 3) définition du serveur en tant que maître de la zone en lui indiquant le fichier de zone à utiliser : 
 
-```zone "m1-1.ephec-ti.be." {
+```
+zone "m1-1.ephec-ti.be." {
   type master;
   file "/etc/bind/m1-1.zone";
   allow-transfer {
     none;
   };
-};```
+};
+```
 
 - Pourquoi interdit-on la récursion ? 
 
@@ -56,7 +58,8 @@ Non, parce qu'on fait du DNS public et il y a donc aucun intérêt à avoir une 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.
 
- ```options {
+ ```
+   options {
   directory "/var/cache/bind";
   // version statement for security to avoid hacking known weaknesses
   // if the real version number is revealed
@@ -64,15 +67,18 @@ Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone. 
   allow-query { any; };
   allow-query-cache { none; };
   recursion no;
-};```
+};
+```
 
-```zone "m1-1.ephec-ti.be." {
+```
+   zone "m1-1.ephec-ti.be." {
   type master;
   file "/etc/bind/m1-1.zone";
   allow-transfer {
     none;
   };
-};```
+};
+```
  
 
 Faites le bilan de la validation : 
