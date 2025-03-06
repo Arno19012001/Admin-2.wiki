@@ -64,9 +64,9 @@ Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone. 
   allow-query { any; };
   allow-query-cache { none; };
   recursion no;
-};
+};```
 
-zone "m1-1.ephec-ti.be." {
+```zone "m1-1.ephec-ti.be." {
   type master;
   file "/etc/bind/m1-1.zone";
   allow-transfer {
