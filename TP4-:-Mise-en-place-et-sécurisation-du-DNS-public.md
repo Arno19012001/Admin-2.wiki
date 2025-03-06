@@ -36,7 +36,8 @@ Le serveur est en mode résolveur pour l'instant et il écoute sur tous les port
 
 1) l'interdiction de la récursion et de la mise en cache grâce à ```recursion no``` et ```allow-query-cache {none;}```
 2) requête acceptée depuis tout internet grâce à allow-query {any;}
-3) définition du serveur en tant que maître de la zone en lui indiquant le fichier de zone à utiliser : ```zone "m1-1.ephec-ti.be." {
+3) définition du serveur en tant que maître de la zone en lui indiquant le fichier de zone à utiliser : 
+```zone "m1-1.ephec-ti.be." {
   type master;
   file "/etc/bind/m1-1.zone";
   allow-transfer {
@@ -45,10 +46,33 @@ Le serveur est en mode résolveur pour l'instant et il écoute sur tous les port
 };```
 
 - Pourquoi interdit-on la récursion ? 
+
+Parce que on a pas besoin de la résolution des noms de domaine. Une récursion est utilisée dans la résolution.
+
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
+Non, parce qu'on fait du DNS public et il y a donc aucun intérêt à avoir une résolution inverse.
 
-Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
+Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.
+
+ ```options {
+  directory "/var/cache/bind";
+  // version statement for security to avoid hacking known weaknesses
+  // if the real version number is revealed
+  version "not currently available";
+  allow-query { any; };
+  allow-query-cache { none; };
+  recursion no;
+};
+
+zone "m1-1.ephec-ti.be." {
+  type master;
+  file "/etc/bind/m1-1.zone";
+  allow-transfer {
+    none;
+  };
+};```
+ 
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
