@@ -98,8 +98,43 @@ www     IN      CNAME   ns
  
 
 Faites le bilan de la validation : 
-- Quelles commandes avez-vous utilisées? 
+- Quelles commandes avez-vous utilisées?
+
+```docker build -t mon_dns .```
+```docker run -d --name=dns -p53:53/tcp -p53:53/udp mon_dns```
+```docker exec -ti dns bash```
+```docker restart dns```
+ 
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
+
+```
+clement@vps-23779fd6:~/tp4_dns$ dig @localhost www.m1-1.ephec-ti.be
+
+; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> @localhost www.m1-1.ephec-ti.be
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60607
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+; COOKIE: 401ef6fa3c3db3750100000067c9a104def237238df6a206 (good)
+;; QUESTION SECTION:
+;www.m1-1.ephec-ti.be.          IN      A
+
+;; ANSWER SECTION:
+www.m1-1.ephec-ti.be.   86400   IN      CNAME   ns.m1-1.ephec-ti.be.
+ns.m1-1.ephec-ti.be.    86400   IN      A       54.36.181.67
+
+;; Query time: 0 msec
+;; SERVER: ::1#53(localhost) (UDP)
+;; WHEN: Thu Mar 06 13:20:04 UTC 2025
+;; MSG SIZE  rcvd: 110
+```
+On peut voir que cela fonctionne.
+
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
