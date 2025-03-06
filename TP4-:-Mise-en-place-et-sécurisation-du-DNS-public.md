@@ -77,6 +77,23 @@ Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone. 
   };
 };
 ```
+```
+$TTL 86400
+@   IN  SOA ns.m1-1.ephec-ti.be. hostmaster.ns.m1-1.ephec-ti.be. (
+            2025030601   ; Numéro de série (format YYYYMMDDNN)
+            3600         ; Rafraîchissement (1 heure)
+            1800         ; Requête de mise à jour (30 minutes)
+            1209600      ; Expiration (2 semaines)
+            86400  )     ; Minimum TTL (1 jour)
+
+
+    IN  NS   ns.m1-1.ephec-ti.be.
+
+
+www     IN      A       192.168.1.1
+mail    IN      A       192.168.1.2
+ftp     IN      A       192.168.1.3
+```
  
 
 Faites le bilan de la validation : 
