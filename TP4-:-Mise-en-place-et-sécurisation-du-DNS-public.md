@@ -1,5 +1,5 @@
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Arno Stärkel, Clément Vier, Liam Gerard
+Date de réalisation : 6/03/2025
 
 # 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
 
@@ -21,7 +21,8 @@ Quelle structure allez-vous donner au repository et au wiki ?
 Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 ### Nom de domaine 
 
-/ 
+m1-1.ephec-ti.be
+
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
