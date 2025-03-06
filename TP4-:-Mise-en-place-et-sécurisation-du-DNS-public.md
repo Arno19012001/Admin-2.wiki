@@ -59,7 +59,7 @@ Non, parce qu'on fait du DNS public et il y a donc aucun intérêt à avoir une 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.
 
  ```
-   options {
+ options {
   directory "/var/cache/bind";
   // version statement for security to avoid hacking known weaknesses
   // if the real version number is revealed
@@ -71,7 +71,7 @@ Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone. 
 ```
 
 ```
-   zone "m1-1.ephec-ti.be." {
+ zone "m1-1.ephec-ti.be." {
   type master;
   file "/etc/bind/m1-1.zone";
   allow-transfer {
