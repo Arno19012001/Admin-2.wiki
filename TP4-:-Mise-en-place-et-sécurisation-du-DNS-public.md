@@ -35,7 +35,7 @@ Le serveur est en mode résolveur pour l'instant et il écoute sur tous les port
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
 
 1) l'interdiction de la récursion et de la mise en cache grâce à ```recursion no``` et ```allow-query-cache {none;}```
-2) requête acceptée depuis tout internet grâce à allow-query {any;}
+2) requête acceptée depuis tout internet grâce à ```allow-query {any;}```
 3) définition du serveur en tant que maître de la zone en lui indiquant le fichier de zone à utiliser : 
 ```zone "m1-1.ephec-ti.be." {
   type master;
