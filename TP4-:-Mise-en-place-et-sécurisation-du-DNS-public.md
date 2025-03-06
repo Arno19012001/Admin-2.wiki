@@ -136,14 +136,37 @@ ns.m1-1.ephec-ti.be.    86400   IN      A       54.36.181.67
 On peut voir que cela fonctionne.
 
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+
+On a les logs de bind en allant dans ce fichier : ```/var/log/bind/default.log``` amis pas du container.
+
+
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
-- Documentez votre Dockerfile. 
-- Comment avez-vous validé votre image ? 
+- Documentez votre Dockerfile.
+
+```
+FROM internetsystemsconsortium/bind9:9.18       // image de base
+RUN apk update && apk add bash && apk add nano  // mise à jour et installation de bash et nano
+COPY named.conf /etc/bind/named.conf            // copie du fichier de config
+COPY m1-1.zone /etc/bind/m1-1.zone              // copie du fichier de zone
+```
+ 
+- Comment avez-vous validé votre image ?
+
+En testant le bon fonctionnement du container.
+ 
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
-- Montrez via des screenshots que la délégation fonctionne.  
+
+```
+m1-1    IN    NS    ns.m1-1.ephec-ti.be. 
+ns.m1-1 IN    A     54.36.181.67
+```
+
+- Montrez via des screenshots que la délégation fonctionne.
+
+  
 
 ## 1.4. Validation du serveur autoritaire
 
