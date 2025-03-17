@@ -166,17 +166,57 @@ ns.m1-1 IN    A     54.36.181.67
 
 - Montrez via des screenshots que la délégation fonctionne.
 
-  
+![image](https://github.com/user-attachments/assets/ab5ec2a4-d218-43ef-8e64-317a6403bbfe)
+![image](https://github.com/user-attachments/assets/084c66e9-f472-4fb6-8a38-85b2653d0676)
 
 ## 1.4. Validation du serveur autoritaire
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
+
+![image](https://github.com/user-attachments/assets/c1fc660f-8c37-4a4b-8d54-0231ef6a7f62)
+
 - Expliquez avec vos mots ce que signifie chaque test
+
+Système : Vérifie si les serveurs DNS sont accessibles et fonctionnent correctement.
+
+Basique : Vérifie la validité du domaine et des réponses DNS de base.
+
+Adresse : Analyse les adresses IP associées aux serveurs DNS (IPv4/IPv6).
+
+Connectivité : Vérifie si les serveurs DNS sont joignables et s’ils sont répartis sur plusieurs réseaux.
+
+Cohérence : Vérifie que tous les serveurs DNS renvoient les mêmes informations.
+
+DNSSEC : Teste la présence et la validité de la signature DNSSEC (sécurisation du DNS).
+
+Délégation : Vérifie que le domaine a au moins deux serveurs DNS valides (actuellement, un seul est configuré).
+
+Serveur de nom : Analyse le bon fonctionnement des serveurs DNS (temps de réponse, format des réponses, etc.).
+
+Syntaxe : Vérifie que les enregistrements DNS sont bien formattés et conformes aux standards.
+
+Zone : Vérifie la configuration globale de la zone DNS (SOA, TTL, enregistrements, etc.).
+
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
+
+La zone fonctionne globalement bien mais possède quand même quelques points à régler pour un fonctionnement optimal. 
+
+Erreur en délégation : Notre zone ne respecte pas le principe de redondance car elle ne possède qu'un seul serveur DNS. \
+Solution : Ajouter un deuxième serveur DNS.
+
+Avertissement en connectivité : Notre serveur DNS est dans un seul AS et un seul préfixe IP, ce qui réduit la résilience. \
+Solution : Héberger un second serveur DNS sur un autre réseau (autre fournisseur ou autre AS).
+
+Problème d'IPv6 : Aucune adresse IPv6 n'est détectée. \
+Solution : Configurer un Ressource Record de type AAAA.
+
+Absence de DNSSEC : Il n'y a pas enregistrements de type "DS", ni de type "DNSKEY" pour la zone. La zone n'est pas signée avec DNSSEC. \
+Solution : Ajouter un service DNSSEC. Vérifier si la signature DNSSEC est bien activée et correctement configurée.
 
 ## 1.5. Pour aller plus loin [facultatif]
 
 Si vous avez mis en place un des bonus proposés, documentez votre travail ici. 
+
 # 2.  Sécurisation DNSSEC
 
 ## 2.1. Génération des clés et signature de la zone
