@@ -223,6 +223,9 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 
 - Documentez les modifications effectuées
 - Après redémarrage de votre serveur, quels changements observez-vous? 
+
+![image](https://github.com/user-attachments/assets/b1a04cb2-0a9d-4579-b4f2-4e7f25b6d660)
+
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
