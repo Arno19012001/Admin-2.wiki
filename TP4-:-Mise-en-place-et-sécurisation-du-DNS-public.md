@@ -229,14 +229,32 @@ Si vous avez mis en place un des bonus proposés, documentez votre travail ici.
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
+
+`dnssec-dsfromkey Km1-1.ephec-ti.be.+013+45465.key`
+
 - Reproduisez ici votre record DS. 
+
+`m1-1.ephec-ti.be. IN DS 45465 13 2 3C80B0B45301181692C6939CCE6DC1AE3E3E3E5CC101B776BB33BE4BFCA3D27B`
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
- - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+- Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
+
+![image](https://github.com/user-attachments/assets/852b6d00-d379-4d50-ad3b-785c35a5f7ea)
+
+![image](https://github.com/user-attachments/assets/794abc3b-6223-47e3-b8ae-6b076886f0ed)
+
+![image](https://github.com/user-attachments/assets/c97aa694-6877-4754-be3e-41808317b2e5)
+
+![image](https://github.com/user-attachments/assets/931c84a3-ad50-448b-a8b0-ef485b1bdafe)
+
+En résumé, la configuration du DNSSEC est correcte mais l'absence de Record DS dans la zone parente empêche de valider les RR.
+
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
+
+C'est l'instruction `dnssec-validation yes;` dans les options de la zone du fichier `named.conf` qui permet de controler si un résolveur effectue une validation DNSSEC.
 
 # Pour aller plus loin (facultatif)
 
