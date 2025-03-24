@@ -4,9 +4,17 @@
 
 Documentez ou mettez à jour votre documentation concernant votre infrastructure et votre environnement de travail : quels VPS sont utilisés pour quels services? 
 
+VPS de Clément pour le service DNS et web.
+
 Pour le service Web en particulier : quelle organisation utilisez-vous pour vos fichiers de config, sur Github et sur le VPS qui héberge le service Web? 
 
+Fichier de config : `/etc/nginx/nginx.conf`
+Fichiers html : `/var/www/html/www`
+
 # 1. Configuration de base d'un serveur web
+
+- Pour lancer le container dns : `docker run -d --name=dns -p53:53/tcp -53:53/udp mon_dns`
+- Pour lancer le container web : `docker run -d --name=web -p80:80 -v $(pwd)/www:/var/www/html/www mon_web`
 
 Documentez la première version de votre configuration Web avec : 
 - la configuration de base pour le premier site
