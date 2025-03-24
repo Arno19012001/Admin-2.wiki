@@ -18,7 +18,13 @@ Fichiers html : `/var/www/html/www`
 
 Documentez la première version de votre configuration Web avec : 
 - la configuration de base pour le premier site
+
+Voir fichier 
+
 - le Virtual Hosting
+
+**Attention** : lors de la modification du fichier de zone `m1-1.zone` du serveur dns, il ne faut pas oublier de changer la date de modification.
+
 - la configuration des logs. 
 
 Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le bon fonctionnement de chaque élément.   
