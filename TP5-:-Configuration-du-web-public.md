@@ -119,6 +119,30 @@ Prouvez, via quelques screenshots bien choisis et soigneusement expliqués, le b
 # 2. Site web dynamique
 
 - Documentez la mise en œuvre de votre site web dynamique.  
-- Rédigez une procédure de validation et les scenarii qu'elle comporte.  
+
+## 2.1. Installation de la DB
+### 2.1.1. Premier test de MariaDB
+
+Lancement d'un container MariaDB : `docker run --name mariadbtest -e MYSQL_ROOT_PASSWORD=mypass --rm -d mariadb` \
+Installation du client MariaDB sur le VPS : `sudo apt install mariadb-client` \
+Connecter le logiciel client au serveur MariaDB via TCP (port 3306) : `mysql -h <IP du container mariaDB> -u root -p` \
+Commande pour récupérer l'adresse ip du container : `docker container inspect mariadbtest | grep IP` 
+
+### 2.1.2. Ajouter du contenu à la base de données
+
+Une fois connecté à la DB, voici la commande pour créer une base de données : `CREATE DATABASE woodytoys;` \
+Voir le fichier qui contient les commandes pour la création de la table et l'ajout des données : [woodytoys.sql](https://github.com/Arno19012001/Admin-2/blob/main/mariadb/woodytoys.sql) \
+Exécuter ensuite ces commandes SQL pour envoyer le contenu du fichier sur le flux `stdin` de votre serveur MariaDB : `mysql -h <IP du container MariaDB> -u root -pmypass < woodytoys.sql` \
+Ensuite, après s'être reconnecté à la db, exécuter ces commandes pour vérifier l'ajout des données : 
+
+![image](https://github.com/user-attachments/assets/8a8380c3-1367-4a5b-ab50-33f53b973276)
+
+**Attention**, cette configuration n'est pas sécurisée.
+
+## 2.2. Premier script PHP
+
+
+
+- Rédigez une procédure de validation et les scenario qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
