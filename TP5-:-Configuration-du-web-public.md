@@ -57,7 +57,7 @@ http {
 }
 ```
 
-Ajout d'un RR A pour le serveur `blog` : 
+Ajout d'un RR CNAME pour le serveur `blog` : 
 ```
 $ORIGIN m1-1.ephec-ti.be.
 $TTL 86400
