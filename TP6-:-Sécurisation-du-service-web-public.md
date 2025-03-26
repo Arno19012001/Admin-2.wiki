@@ -1,7 +1,7 @@
 # TP6 : Sécurisation du service web public
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Clément Vier, Liam Gérard, Arno Stärkel
+Date de réalisation : 26/03/2025
 
 # 2. Sécurisation serveur
 
