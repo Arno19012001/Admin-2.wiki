@@ -178,6 +178,10 @@ Relancer le container `php` : `docker run --name php -d --mount type=bind,source
 
 [docker-compose.yml](https://github.com/Arno19012001/Admin-2/blob/main/docker-compose.yml)
 
+Pour lancer le docker compose : `docker compose up -d`\
+Pour l'arrêter : `docker compose down`\
+**Attention** ces commandes doivent être exécutées au même emplacement que le fichier docker-compose.yml avec le dossier [www](https://github.com/Arno19012001/Admin-2/tree/main/www) aussi présent à cet emplacement.
+
 - Rédigez une procédure de validation et les scenario qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
 - Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
