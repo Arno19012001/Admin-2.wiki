@@ -174,9 +174,9 @@ http {
 Reconstruire l'image `mon_web` et lancer le container : `docker run -p80:80 --name web --mount type=bind,source=/home/clement/workflow/web/www,target=/var/www/html/www -d mon_web` \
 Relancer le container `php` : `docker run --name php -d --mount type=bind,source=/home/clement/workflow/web/www,target=/var/www/html/www mon_php`
 
-## 2.3. Connexion entre l’application web et la base de données
+## 2.4. Docker Compose
 
-
+[docker-compose.yml](https://github.com/Arno19012001/Admin-2/blob/main/docker-compose.yml)
 
 - Rédigez une procédure de validation et les scenario qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
