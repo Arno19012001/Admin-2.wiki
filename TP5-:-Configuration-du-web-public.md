@@ -13,7 +13,7 @@ Fichiers html : `/var/www/html/www`
 
 # 1. Configuration de base d'un serveur web
 
-- Pour lancer le container DNS : `docker run -d --name=dns -p53:53/tcp -53:53/udp mon_dns`
+- Pour lancer le container DNS : `docker run -d --name=dns -p53:53/tcp -p53:53/udp mon_dns`
 - Pour lancer le container web : `docker run -d --name=web -p80:80 -v $(pwd)/www:/var/www/html/www mon_web`
 
 Documentez la première version de votre configuration Web avec : 
