@@ -141,7 +141,38 @@ Ensuite, après s'être reconnecté à la db, exécuter ces commandes pour véri
 
 ## 2.2. Premier script PHP
 
+Créer un [Dockerfile](https://github.com/Arno19012001/Admin-2/blob/main/php/Dockerfile) et générer l'image correspondante. \
+Ajouter dans le répertoire du Virtual Host le fichier [products.php](https://github.com/Arno19012001/Admin-2/blob/main/php/products.php). \
+Lancer le container php avec un bind mount vers le fichier de Virtual Host : `docker run --name php --rm -d --mount type=bind,source=/home/clement/workflow/web/www,target=/var/www/html/www mon_php` \
+Récupérer l'adresse ip du container php : `docker inspect php | grep IP` \
+Modification de [nginx.conf](https://github.com/Arno19012001/Admin-2/blob/main/web/nginx.conf)
 
+Remplacer le volume www par un bind mount.\
+Nouveau `nginx.conf` : 
+```
+events {
+}
+http {
+        log_format log_per_virtualhost  '[$host] $remote_addr [$time_local] $status'
+					'"$request" $body_bytes_sent';
+
+        access_log /dev/stdout log_per_virtualhost;
+
+        server {
+                listen 80;
+                server_name www.m1-1.ephec-ti.be;
+                index index.html;
+                root /var/www/html/www/;
+                location ~* \.php$ {
+                        fastcgi_pass 172.17.0.5:9000;
+                        include fastcgi_params;
+                        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+		}
+        }
+}
+```
+Reconstruire l'image `mon_web` et lancer le container : `docker run -p80:80 --name web --mount type=bind,source=/home/clement/workflow/web/www,target=/var/www/html/www -d mon_web` \
+Relancer le container `php` : `docker run --name php -d --mount type=bind,source=/home/clement/workflow/web/www,target=/var/www/html/www mon_php`
 
 - Rédigez une procédure de validation et les scenario qu'elle comporte.  
 - Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
