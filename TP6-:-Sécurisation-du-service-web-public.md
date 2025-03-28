@@ -524,3 +524,7 @@ Certificate:
 ![image](https://github.com/user-attachments/assets/c77cbb11-8ad7-41ca-a8f4-7a35c82abc51)
 
 ![image](https://github.com/user-attachments/assets/8cdcb411-843c-4c6b-83f5-7e99bc5a5b45)
+
+## 4.4. Révocation de certificat
+
+`certbot revoke --cert-name example.com --reason keycompromise` 
