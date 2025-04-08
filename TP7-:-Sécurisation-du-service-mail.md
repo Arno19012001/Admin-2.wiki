@@ -127,6 +127,8 @@ mail.m1-1.ephec-ti.be.  900     IN      A       54.36.181.67
 ;; MSG SIZE  rcvd: 66
 ```
 
+La connexion au compte depuis thunderbird fonctionne.
+
 ```
 2025-04-07T14:39:02.581927+00:00 mail dovecot: auth: passwd-file(clement,130.104.31.74,<PgGEMjEyKNCCaB9K>): unknown user (SHA1 of given password: 1b201a)
 2025-04-07T14:39:08.235295+00:00 mail dovecot: auth: passwd-file(clement,130.104.31.74,<PgGEMjEyKNCCaB9K>): unknown user (SHA1 of given password: 1b201a)
@@ -144,7 +146,54 @@ mail.m1-1.ephec-ti.be.  900     IN      A       54.36.181.67
 2025-04-07T14:41:33.205233+00:00 mail dovecot: imap-login: Login: user=<clement@m1-1.ephec-ti.be>, method=PLAIN, rip=130.104.31.74, lip=172.22.0.2, mpid=2550, TLS, session=<kz1+OzEyO9CCaB9K>
 ```
 
+L'envoie de mail interne fonctionne.
+
+```
+X-Mozilla-Status: 0001
+X-Mozilla-Status2: 00000000
+Return-Path: <clement@m1-1.ephec-ti.be>
+Delivered-To: liam@m1-1.ephec-ti.be
+Received: from mail.m1-1.ephec-ti.be
+	by mail.m1-1.ephec-ti.be with LMTP
+	id ZVMkJljS9GcHrwEAmXOBqQ
+	(envelope-from <clement@m1-1.ephec-ti.be>)
+	for <liam@m1-1.ephec-ti.be>; Tue, 08 Apr 2025 07:38:00 +0000
+Received: from localhost (localhost [127.0.0.1])
+	by mail.m1-1.ephec-ti.be (Postfix) with ESMTP id 87DDD6DFF6
+	for <liam@m1-1.ephec-ti.be>; Tue,  8 Apr 2025 07:38:00 +0000 (UTC)
+Message-ID: <e854605c-e8f5-41b2-8765-f9002b62faa8@m1-1.ephec-ti.be>
+Date: Tue, 8 Apr 2025 09:37:58 +0200
+MIME-Version: 1.0
+Content-Language: fr
+To: liam@m1-1.ephec-ti.be
+From: =?UTF-8?Q?Cl=C3=A9ment_Vier?= <clement@m1-1.ephec-ti.be>
+Subject: Test tp7
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+Bonjour Liam,
+
+Test de l'envoie de mail interne de clement Ã  liam.
+
+Bien Ã  toi
+
+ClÃ©ment
+```
+
+L'envoi de mail vers l'extérieur fonctionne.
+Mail reçu par c.vier@students.ephec.be => [mail](https://github.com/Arno19012001/Admin-2/blob/main/tp_files/Test%20tp7.msg)
+
+La réception de mail depuis l'extérieur fonctionne.
+Mail reçu par clement@m1-1.ephec-ti.be => [mail2](https://github.com/Arno19012001/Admin-2/blob/main/tp_files/mail_externe_vers_interne.INBOX_1)
+
 - Montrez le résultat de cette première évaluation du service mail avec MXToolbox. 
+
+![image](https://github.com/user-attachments/assets/f5b4cb81-4415-47d1-96ac-b40a3f555f9b)
+![image](https://github.com/user-attachments/assets/8297e0d1-68ff-4edb-b1ac-64a50be5414b)
+![image](https://github.com/user-attachments/assets/0bcf3630-2b76-47c3-bb6e-f0b89a2b99ab)
+
+![image](https://github.com/user-attachments/assets/413cdbd6-e32b-4f00-a9a2-9aec5fc2c1c9)
+
 
 ### Réponses aux questions
 
