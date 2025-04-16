@@ -23,11 +23,11 @@ Nous l'avons push sur le docker hub grâce à la commande :
 
 ``docker push clemoudo/admin2:web-0.1``
 
-Pour les deux autres machines nous avons utilisé cette commande pour l'installer : 
+Pour les deux autres machines nous avons utilisé cette commande pour l'installer :  
 
 ``docker pull clemoudo/admin2:web-0.1``
 
-3) Ensuite nous avons lancé le container grâce à la commande : 
+3) Ensuite nous avons lancé le container grâce à la commande :  
  
 ``docker run -d --name test_tp8 -p8000:80 clemoudo/admin2:web-0.1``
 
@@ -41,11 +41,13 @@ Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particuli
 - Comment changer le type d'un node? 
 
 Pour promouvoir un worker au rang de manager, il faut encoder cette commande : 
+ 
 ``docker node promote <nom_du_node>``
 
 Si un worker avait pour nom worker1, la commande serait donc ``docker node promote worker1``.
 
-Pour rétrograder un manager au rang de worker, il faut utiliser cette commande : 
+Pour rétrograder un manager au rang de worker, il faut utiliser cette commande :  
+
 
 ``docker node demote <nom_du_node>``
 
