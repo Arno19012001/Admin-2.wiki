@@ -39,7 +39,28 @@ Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particuli
 ## Réponses aux questions
 
 - Comment changer le type d'un node? 
+
+Pour promouvoir un worker au rang de manager, il faut encoder cette commande : 
+``docker node promote <nom_du_node>``
+
+Si un worker avait pour nom worker1, la commande serait donc ``docker node promote worker1``.
+
+Pour rétrograder un manager au rang de worker, il faut utiliser cette commande : 
+
+``docker node demote <nom_du_node>``
+
+Si un manager avait pour nom manager1, la commande serait ``docker node demote manager1``.
+
 - Quelles commandes `docker node` sont disponibles, et lesquelles pourraient vous être utiles ? 
+
+1)``docker node ls``, très importante puisqu'elle permet d'afficher la liste des nœuds
+
+2)``docker node rm <nom du noeud>``, très importante également puisqu'elle permet de supprimer un noeud
+
+3)``docker swarm init``, qui permet de lancer le swarm sur le nœud avec le rôle de manager
+
+4)``docker node inspect``, qui permet d'inspecter un noeud plus en détail
+
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
