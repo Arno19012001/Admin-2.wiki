@@ -4,6 +4,32 @@
 # 1.  Publier une image Docker sur dockerHub
 
 Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement. 
+1)Pour commencer, nous avons créé une DockerFile : 
+
+```
+FROM nginx:1.25.4
+
+COPY ./index.html /usr/share/nginx/html/
+```
+
+Ainsi qu'un simple fichier index.html (https://github.com/Arno19012001/Admin-2/blob/main/swarm/web/index.html)
+
+2) Nous avons crée une image sur la machine de Clément Vier grâce à la commande : 
+
+``docker build -t clemoudo/admin2:web-0.1``
+
+Nous l'avons push sur le docker hub grâce à la commande : 
+
+``docker push clemoudo/admin2:web-0.1``
+
+Pour les deux autres machines nous avons utilisé cette commande pour l'installer : 
+
+``docker pull clemoudo/admin2:web-0.1``
+
+3) Ensuite nous avons lancé le container grâce à la commande : 
+ 
+``docker run -d --name test_tp8 -p8000:80 clemoudo/admin2:web-0.1``
+
 
 # 2. Mise en place de votre Swarm
 
