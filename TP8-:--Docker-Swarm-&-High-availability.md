@@ -3,7 +3,8 @@
 
 # 1.  Publier une image Docker sur dockerHub
 
-Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement. 
+Documentez brièvement l'image que vous avez conçue et publiée sur le Docker Hub, ainsi que les vérifications effectuées pour valider son fonctionnement.  
+
 1)Pour commencer, nous avons créé une DockerFile : 
 
 ```
