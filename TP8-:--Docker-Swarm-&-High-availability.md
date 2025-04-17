@@ -239,7 +239,10 @@ docker  150     IN      A       54.36.183.189   ; vps-arno
 docker  150     IN      A       54.36.182.98    ; vps-liam
 ``` 
 
-   
+Nous testons l’accès http://docker.m1-1.ephec-ti.be:8080 ; si l’un des VPS est éteint, un autre IP(sélectionnée aléatoirement) prend le relais, autorisant toujours l’accès au service.
+
+![image](https://github.com/user-attachments/assets/6f67d40b-38a8-4ce3-913d-d9d5ce3bc4fe)
+
 
 # 4. Pour aller plus loin
 
