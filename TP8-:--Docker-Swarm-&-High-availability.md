@@ -38,6 +38,9 @@ Pour les deux autres machines nous avons utilisé cette commande pour l'installe
 
 Documentez ce que vous avez mis en place pour obtenir votre Swarm.  En particulier, faites, pour chaque configuration testée, un schéma qui représente votre service avec les différents noeuds du swarm, leurs rôles respectifs et les containers qu'ils font tourner.  Notez, après chaque manipulation, vos observations et les conclusions que vous en tirez.  
 
+![image](https://github.com/user-attachments/assets/d799055d-b6b7-4ae7-a2f6-28519732d6f2)
+
+
 ## 2.1. Initialisation
 
 1) Sur le premier VPS nous commencons avec la commande : 
@@ -213,12 +216,30 @@ Si un manager avait pour nom vps-clement, la commande serait ``docker node demot
 3)``docker node inspect``, qui permet d'inspecter un noeud plus en détail
 
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
+Sur le vps-arno ainsi que sur le vps-liam. Pour trouver cela, nous avons effectué la commande : ``docker service ps web``.
+
+![image](https://github.com/user-attachments/assets/dc85639d-9a64-4c71-a4ec-b27fa62efbf5)
+
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
+
+Sur le port 8080.On peut le voir grâce à la commande ``docker service ls``.
 - Que se passe-t'il si vous stoppez un node ?  Et si vous aviez 'scalé' votre service à un seul replica et que vous stoppez le node sur lequel il tourne ?
+Si on stoppe un node qui faisait tourner une instance, celle-ci se lance automatiquement sur un autre node du cluster.
 
 # 3. DNS Round robin
 
-Documentez la mise en oeuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation.   
+Documentez la mise en œuvre du Round Robin DNS, et montrez qu'il fonctionne en documentant les commandes ou manipulations de validation. 
+
+Pour commencer nous avons ajouté plusieurs enregistrements A qui pointent vers le même FQDN dans notre zone DNS :
+
+```
+; docker swarm
+docker  150     IN      A       54.36.181.67    ; vps-clement
+docker  150     IN      A       54.36.183.189   ; vps-arno
+docker  150     IN      A       54.36.182.98    ; vps-liam
+``` 
+
+   
 
 # 4. Pour aller plus loin
 
