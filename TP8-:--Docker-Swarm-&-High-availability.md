@@ -243,6 +243,7 @@ Nous testons l’accès http://docker.m1-1.ephec-ti.be:8080 ; si l’un des VPS 
 
 ![image](https://github.com/user-attachments/assets/6f67d40b-38a8-4ce3-913d-d9d5ce3bc4fe)
 
+> **Attention** cette solution est déprécié car ce n’est pas du load balancing intelligent, juste une rotation d'IP.
 
 # 4. Pour aller plus loin
 
