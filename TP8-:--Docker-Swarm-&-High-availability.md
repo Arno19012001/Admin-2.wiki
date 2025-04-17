@@ -210,9 +210,7 @@ Si un manager avait pour nom vps-clement, la commande serait ``docker node demot
 
 2)``docker node rm <nom du noeud>``, très importante également puisqu'elle permet de supprimer un noeud
 
-3)``docker swarm init``, qui permet de lancer le swarm sur le nœud avec le rôle de manager
-
-4)``docker node inspect``, qui permet d'inspecter un noeud plus en détail
+3)``docker node inspect``, qui permet d'inspecter un noeud plus en détail
 
 - Après avoir lancé pour la première fois votre service, sur quels nodes ce service est-il exécuté?  Comment avez-vous obtenu la réponse ?
 - Le service a été lancé sur un port spécifique.  Sur quel(s) VPS ce port est-il ouvert ? 
