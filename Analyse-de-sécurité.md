@@ -98,7 +98,7 @@ Liste des différentes vulnérabilités :
    - Risque : interruption de services, perte de matériel, compromission de données si les dispositifs de stockage sont accessibles.
    - Probabilité : faible. OVH possède un haut niveau de sécurité physique, mais des cas rares peuvent se produire, comme l’incendie de Strasbourg en 2021.
 
-> ChatGPT : même raison que pour le point [2.1.]() [Lien du prompt](https://chatgpt.com/share/6801f3b0-9528-8012-a159-6dab5970fb7a)
+> ChatGPT : même raison que pour le point [2.1.](https://github.com/Arno19012001/Admin-2/wiki/Analyse-de-s%C3%A9curit%C3%A9#21-vps) [Lien du prompt](https://chatgpt.com/share/6801f3b0-9528-8012-a159-6dab5970fb7a)
 
 ## 3.2. Base de données
 
