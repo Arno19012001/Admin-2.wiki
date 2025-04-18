@@ -270,3 +270,32 @@ Liste des différentes vulnérabilités :
 3. Mauvaises configuration de sécurité : Scan régulier (Nessus, OpenVAS), durcissement
 4. Surveillance insuffisance : Centralisation logs, alerting, SIEM
 
+# 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
+
+## 5.1. Evaluation des métriques (RPO, RTO)
+### 5.1.1 Recovery Point Objective (RPO)
+
+> **Définition** \
+> Durée maximum de données que l’organisation accepte de perdre lors d’une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
+
+Dans notre cas, l'entreprise fictive "woodytoys" n'a que très peu de données et celles-ci sont en partie statiques. La base de donnée est statique et n'a donc pas de RPO. Il suffit de stocker un backup des données sur un site différent et de récupérer ce backup si la db est corrompue. Pour ce qui est des mailbox, une perte de données serait compromettante pour les utilisateurs. Il est donc primordiale de fixer un RPO et de réaliser des backup régulier. Son RPO pourait être de 24h.
+
+### 5.1.2. Recovery Time Objective
+
+> **Définition** \
+> Il s’agit de la durée maximum admissible d’indisponibilité d’un système informatique. Cette durée inclura la détection, l’analyse, la réaction et la mise en oeuvre des plans de secours, jusqu’au rétablissement du fonctionnement de la ressource considérée.
+
+Dans notre cas, aucun service nécessite de disponibilité critique. N'ayant aucun réel client, nos services doivent seulement être accessibles lors des démos. Il est tout de même préférable d'avoir un RTO. Pour notre besoin, un RTO de 48h serait correct.
+
+## 5.2. Déteciton
+
+Il est nécessaire d'avoir des outils dans les contre-mesures permettant la surveillance du trafic et la prévention d'intrusions.
+
+## 5.3. Réaction
+
+Cette étape n'est possible qu'après la détection de l'attaque. Cette procédure doit permettre la mobilisation des personnes et des outils nécessaires, en situation d’urgence. L’objectif est de minimiser les dégâts de l’attaque.
+
+## 5.4. Récupération
+
+En parallèle de l'étape de réaction, il est nécessaire de tout faire pour rétablir le bon fonctionnement de l'organisation. Cela peut s’effectuer par exemple en basculant sur des infrastructures de backup, ou en restaurant des sauvegardes pour remplacer des données perdues ou altérées.
+
