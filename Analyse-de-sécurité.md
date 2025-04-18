@@ -299,3 +299,9 @@ Cette étape n'est possible qu'après la détection de l'attaque. Cette procédu
 
 En parallèle de l'étape de réaction, il est nécessaire de tout faire pour rétablir le bon fonctionnement de l'organisation. Cela peut s’effectuer par exemple en basculant sur des infrastructures de backup, ou en restaurant des sauvegardes pour remplacer des données perdues ou altérées.
 
+# 6.Evaluer et maintenir les contre-mesures
+
+Pour maintenir une bonne sécurisation de l'infrastructure dans le temps, un processus d'analyse et de remise en question régulière est nécessaire.
+
+Il faudra veiller à adapter les processus de contre-mesures à l'écolution des menaces tout en s'assurant de leur bon fonctionnement au jour le jour.
+
