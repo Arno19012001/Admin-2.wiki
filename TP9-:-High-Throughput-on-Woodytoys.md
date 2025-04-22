@@ -151,6 +151,14 @@ if __name__ == "__main__":
     woody.launch_server(app, host='0.0.0.0', port=5000)
 ```
 
+Il faut aussi ajouter un conteneur redis au docker-compose.yml
+```
+redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+```
+
 ## Reverse proxy
 Modification pour le proxy : 
 - Gzip (compression)
