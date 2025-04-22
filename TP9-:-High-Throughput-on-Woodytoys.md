@@ -200,3 +200,10 @@ server {
 proxy_cache_path /tmp/nginx_cache levels=1:2 keys_zone=my_cache:10m inactive=60s use_temp_path=off;
 ```
 
+## Résultat
+
+On voit bien ici que les requêtes lourdes sont mise en cache car si l'a réponse est inchangée, on a un énorme gain de performance.
+
+![image](https://github.com/user-attachments/assets/6d5ca91b-7f82-4188-a82b-742396c2a086)
+
+![image](https://github.com/user-attachments/assets/e0d98976-26b5-4485-ac20-f38f6cced34f)
