@@ -32,3 +32,13 @@ La page chargée :
 Les éléments chargés dans le navigateur : 
 
 ![image](https://github.com/user-attachments/assets/3baafb66-6fa2-4d8f-8dec-8e4082a710af)
+
+Après avoir fait des requêtes : 
+
+![image](https://github.com/user-attachments/assets/729d12d1-5d3f-4d8d-89e0-6a197111c3a1)
+
+![image](https://github.com/user-attachments/assets/cb71676f-7bde-49f2-9973-9c4f5d6d4167)
+
+Schéma des requêtes : 
+
+![image](https://github.com/user-attachments/assets/0118eafd-3eb8-488b-ba68-5ff1faa681c2)
