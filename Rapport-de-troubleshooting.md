@@ -1,24 +1,117 @@
 # 1. Bug report
 
-Cette section doit être publiée à deux endroits : 
-- dans la section Issues de votre repository de groupe
-- dans la page Wiki contenant l'ensemble de votre rapport de troubleshooting
+# ufw ne bloque pas les ports non autorisés
 
-Elle contiendra les éléments suivants : 
+## Descriptif du bug
 
-- Un titre, décrivant brièvement mais précisément le bug et son contexte
-- Un descriptif du bug, avec des screenshots illustrant les symptômes, avec :  
-	- le résultat normalement attendu
-	- le résultat obtenu (bug)
-- Un descriptif du système dans lequel le bug se produit
-	- infrastructure impliquée (idéalement avec un schéma)
-	- logiciels utilisés (avec leur version)
-	- configurations utilisées (pointeurs vers les fichiers)
-- Les étapes précises pour reproduire le bug
-- Eventuellement (pour l'issue Github) : un début d'analyse, listant quelques symptômes déjà collectés avec : 
-	- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-	- le résultat obtenu  (screenshot)
-	- la conclusion que vous tirez de cette étape d'analyse
+Pour sécuriser mon vps, j'ai utilisé `ufw` pour autoriser seulement l'accès aux ports que je souhaite rendre disponibles. Par défaut, `ufw` est censé bloquer toutes les requêtes entrantes (si aucune règle ne peut être appliquée). Dans mon cas, lorsque je bind un port d'un conteneur avec un de mon hôte, même si aucune règle `ufw` ne l'autorise, le port bindé sera disponible depuis l'extérieur. \
+Ce problème représente une grande faille de sécurité dans mon système. C'est pour cela que j'ai absolument besoin de le résoudre.
+
+Voici les règles `ufw` sur mon vps : 
+```
+$ sudo ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+50508/tcp                  ALLOW IN    Anywhere
+53/tcp                     ALLOW IN    Anywhere
+53/udp                     ALLOW IN    Anywhere
+80/tcp                     ALLOW IN    Anywhere
+443/tcp                    ALLOW IN    Anywhere
+25/tcp                     ALLOW IN    Anywhere
+143/tcp                    ALLOW IN    Anywhere
+465/tcp                    ALLOW IN    Anywhere
+587/tcp                    ALLOW IN    Anywhere
+993/tcp                    ALLOW IN    Anywhere
+50508/tcp (v6)             ALLOW IN    Anywhere (v6)
+53/tcp (v6)                ALLOW IN    Anywhere (v6)
+53/udp (v6)                ALLOW IN    Anywhere (v6)
+80/tcp (v6)                ALLOW IN    Anywhere (v6)
+443/tcp (v6)               ALLOW IN    Anywhere (v6)
+25/tcp (v6)                ALLOW IN    Anywhere (v6)
+143/tcp (v6)               ALLOW IN    Anywhere (v6)
+465/tcp (v6)               ALLOW IN    Anywhere (v6)
+587/tcp (v6)               ALLOW IN    Anywhere (v6)
+993/tcp (v6)               ALLOW IN    Anywhere (v6)
+```
+
+Pour tester mes règles, j'ai créé un conteneur `nginx` accessible à cette adresse : `http://www.m1-1.ephec-ti.be:8080` (le `http` est important car il n'est pas accessible en `https`). Sans avoir touché aux règles si dessus, je ne devrais même pas voir le port 8080 depuis l'extérieur mais je peux pourtant accéder au site sans problème.
+
+![Image](https://github.com/user-attachments/assets/3cd0b658-43f8-44fe-99a3-0758353db4ec)
+
+Voila mon bug. Docker semble bypasser mes règles `ufw` ce qui est un très gros problème de sécurité.
+
+## Descriptif du système
+
+### Infrastructure
+
+Voici le plan de mon infrastructure : 
+
+![Image](https://github.com/user-attachments/assets/e0eac0e5-9aa2-4413-85e3-c1d0aede4c52)
+
+### Logiciels
+
+(résultats de la commande `<logiciel> --version` ou pour l'os `cat /etc/debian_version`)
+- debian : 12.10
+- docker : Docker version 28.0.4, build b8034c0
+- ufw : ufw 0.36.2
+
+### Configurations
+
+- [docker-compose.yml](https://github.com/Arno19012001/Admin-2/blob/main/troubleshooting/docker-compose.yml)
+- [nginx.conf](https://github.com/Arno19012001/Admin-2/blob/main/troubleshooting/nginx.conf)
+- [index.html](https://github.com/Arno19012001/Admin-2/blob/main/troubleshooting/www/index.html)
+
+J'utilise cette arborescence : 
+```
+troubleshooting/
+├── docker-compose.yml
+├── nginx.conf
+└── www
+    └── index.html
+```
+
+## Pour reproduire le bug
+
+### 1. ufw
+
+Après avoir installer `ufw`, il faut l'activer sur notre hôte (avec `sudo ufw enable`) et bien vérifier les règles par défaut (avec `sudo ufw status verbose`). Le résultat devrait être le même que moi. Pour reproduire le bug, aucune règle supplémentaire n'est nécessaire.
+
+### 2. Docker
+
+Après avoir reproduit l'arborescence (indiqué plus haut) sur votre hôte, exécutez `docker compose up -d` pour lancer le conteneur `nginx` et binder le port 8080.
+
+**Attention**, vous aurez peut-être besoin de modifier le `server_name` dans la config `nginx`.
+
+## Symptômes
+
+Depuis ma machine personnelle, j'exécute cette commande `nmap -nP 54.36.181.67` qui scanne les ports ouverts sur mon vps. \
+Voici le résultat : 
+```
+$ nmap -nP 54.36.181.67
+Warning:  You are not root -- using TCP pingscan rather than ICMP
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-04-13 12:42 CEST
+Nmap scan report for 54.36.181.67
+Host is up (0.046s latency).
+Not shown: 992 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+53/tcp   open  domain
+80/tcp   open  http
+143/tcp  open  imap
+443/tcp  open  https
+465/tcp  open  smtps
+587/tcp  open  submission
+993/tcp  open  imaps
+8080/tcp open  http-proxy
+
+Nmap done: 1 IP address (1 host up) scanned in 5.51 seconds
+```
+
+On voit bien que le port 8080 est visible bien qu'il ne soit pas accepté dans mes règles `ufw`
 
 # 2. Analyse du problème
 
