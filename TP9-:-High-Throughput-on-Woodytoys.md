@@ -10,7 +10,7 @@ L’utilisation de la directive ```build``` dans un fichier ```docker-compose.ym
 
 Par conséquent, la bonne pratique consiste à d’abord construire l’image Docker localement (ou via une pipeline CI/CD), puis à la pousser vers un registre Docker. Ensuite, dans le fichier ```docker-compose.yml```, on doit utiliser la directive ```image ```pour référencer cette image, afin que tous les nœuds du cluster puissent y accéder et la déployer correctement.
 
-# Découverte du service Web
+## Découverte du service Web
 
 Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.
 
@@ -43,8 +43,8 @@ Schéma des requêtes :
 
 ![image](https://github.com/user-attachments/assets/0118eafd-3eb8-488b-ba68-5ff1faa681c2)
 
-# Amélioration des performances
-## API
+## Amélioration des performances
+### API
 Modification de main.py pour l'api : 
 - Cache pour /api/products/last et /api/misc/heavy
 - Traitement asynchrone pour /api/orders/do via threading.Thread
@@ -159,7 +159,7 @@ redis:
       - "6379:6379"
 ```
 
-## Reverse proxy
+### Reverse proxy
 Modification pour le proxy : 
 - Gzip (compression)
 - Keep-alive (connexion persistante)
@@ -207,3 +207,96 @@ On voit bien ici que les requêtes lourdes sont mise en cache car si l'a répons
 ![image](https://github.com/user-attachments/assets/6d5ca91b-7f82-4188-a82b-742396c2a086)
 
 ![image](https://github.com/user-attachments/assets/e0d98976-26b5-4485-ac20-f38f6cced34f)
+
+## Déploiement sur Swarm
+
+Fichier build_push.sh
+```
+#!/bin/bash
+
+set -e
+
+repo="clemoudo/admin2"
+
+# Fonction pour trouver la dernière version utilisée pour une image
+get_latest_version() {
+  image=$1
+  tags=$(curl -s "https://hub.docker.com/v2/repositories/$repo/tags/?page_size=100" | jq -r '.results[].name' | grep "stack-$image-" | sed "s/stack-$image-//" | grep -E '^[0-9]+$' | sort -nr)
+  latest=$(echo "$tags" | head -n 1)
+  echo "${latest:-0}"
+}
+
+# Récupère la dernière version et incrémente
+latest_version=$(get_latest_version "api")
+version=$((latest_version + 1))
+
+echo "📦 Building version: $version"
+
+# Build et tag les images
+docker build -t $repo:stack-api-$version api
+docker tag $repo:stack-api-$version $repo:stack-api-latest
+
+docker build -t $repo:stack-reverse_proxy-$version reverse-proxy
+docker tag $repo:stack-reverse_proxy-$version $repo:stack-reverse_proxy-latest
+
+docker build -t $repo:stack-database-$version database
+docker tag $repo:stack-database-$version $repo:stack-database-latest
+
+docker build -t $repo:stack-front-$version front
+docker tag $repo:stack-front-$version $repo:stack-front-latest
+
+# Push des images
+docker push $repo:stack-api-$version
+docker push $repo:stack-api-latest
+
+docker push $repo:stack-reverse_proxy-$version
+docker push $repo:stack-reverse_proxy-latest
+
+docker push $repo:stack-database-$version
+docker push $repo:stack-database-latest
+
+docker push $repo:stack-front-$version
+docker push $repo:stack-front-latest
+
+echo "✅ Version $version pushed for all services"
+```
+
+Voila le résultat de la commande `time wget -r www.m1-1.ephec-ti.be`
+```
+$ time wget -r www.m1-1.ephec-ti.be
+--2025-04-23 09:44:01--  http://www.m1-1.ephec-ti.be/
+Resolving www.m1-1.ephec-ti.be (www.m1-1.ephec-ti.be)... 54.36.181.67
+Connecting to www.m1-1.ephec-ti.be (www.m1-1.ephec-ti.be)|54.36.181.67|:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 5584 (5.5K) [text/html]
+Saving to: ‘www.m1-1.ephec-ti.be/index.html’
+
+www.m1-1.ephec-ti.be/index.html        100%[============================================================================>]   5.45K  --.-KB/s    in 0s
+
+2025-04-23 09:44:01 (139 MB/s) - ‘www.m1-1.ephec-ti.be/index.html’ saved [5584/5584]
+
+Loading robots.txt; please ignore errors.
+--2025-04-23 09:44:00--  http://www.m1-1.ephec-ti.be/robots.txt
+Reusing existing connection to www.m1-1.ephec-ti.be:80.
+HTTP request sent, awaiting response... 404 Not Found
+2025-04-23 09:44:00 ERROR 404: Not Found.
+
+--2025-04-23 09:44:00--  http://www.m1-1.ephec-ti.be/5mo.jpg
+Reusing existing connection to www.m1-1.ephec-ti.be:80.
+HTTP request sent, awaiting response... 200 OK
+Length: 5037874 (4.8M) [image/jpeg]
+Saving to: ‘www.m1-1.ephec-ti.be/5mo.jpg’
+
+www.m1-1.ephec-ti.be/5mo.jpg           100%[============================================================================>]   4.80M   285KB/s    in 17s
+
+2025-04-23 09:44:17 (298 KB/s) - ‘www.m1-1.ephec-ti.be/5mo.jpg’ saved [5037874/5037874]
+
+FINISHED --2025-04-23 09:44:17--
+Total wall clock time: 17s
+Downloaded: 2 files, 4.8M in 17s (298 KB/s)
+
+real    0m16.316s
+user    0m0.013s
+sys     0m0.135s
+```
+
