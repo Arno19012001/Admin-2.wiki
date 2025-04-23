@@ -384,3 +384,104 @@ oze5pocsvb1o   tp9_front     replicated   1/1        clemoudo/admin2:stack-front
 ka641tsljyge   tp9_redis     replicated   1/1        redis:alpine                                 *:6379->6379/tcp
 taoe0u98554n   tp9_reverse   replicated   1/1        clemoudo/admin2:stack-reverse_proxy-latest   *:80->8080/tcp
 ```
+
+On va essayer d'améliorer les perfs en augmentant le nombre de replicas
+```
+$ docker service scale tp9_api=2 tp9_db=2 tp9_front=2 tp9_redis=2 tp9_reverse=2
+tp9_api scaled to 2
+tp9_db scaled to 2
+tp9_front scaled to 2
+tp9_redis scaled to 2
+tp9_reverse scaled to 2
+overall progress: 2 out of 2 tasks
+1/2: running   [==================================================>]
+2/2: running   [==================================================>]
+verify: Service tp9_api converged
+overall progress: 2 out of 2 tasks
+1/2: running   [==================================================>]
+2/2: running   [==================================================>]
+verify: Service tp9_db converged
+overall progress: 2 out of 2 tasks
+1/2: running   [==================================================>]
+2/2: running   [==================================================>]
+verify: Service tp9_front converged
+overall progress: 2 out of 2 tasks
+1/2: running   [==================================================>]
+2/2: running   [==================================================>]
+verify: Service tp9_redis converged
+overall progress: 2 out of 2 tasks
+1/2: running   [==================================================>]
+2/2: running   [==================================================>]
+verify: Service tp9_reverse converged
+```
+
+On peut de nouveau regarder les services
+```
+$ docker service ls
+ID             NAME          MODE         REPLICAS   IMAGE                                        PORTS
+kkqy0pzweyyq   tp9_api       replicated   2/2        clemoudo/admin2:stack-api-latest
+41vids263y2m   tp9_db        replicated   2/2        clemoudo/admin2:stack-database-latest        *:3306->3306/tcp
+oze5pocsvb1o   tp9_front     replicated   2/2        clemoudo/admin2:stack-front-latest
+ka641tsljyge   tp9_redis     replicated   2/2        redis:alpine                                 *:6379->6379/tcp
+taoe0u98554n   tp9_reverse   replicated   2/2        clemoudo/admin2:stack-reverse_proxy-latest   *:80->8080/tcp
+```
+
+Le stack est bien actif
+```
+$ docker stack ps tp9
+ID             NAME                IMAGE                                        NODE          DESIRED STATE   CURRENT STATE            ERROR                       PORTS
+vzbf1hg569tz   tp9_api.1           clemoudo/admin2:stack-api-latest             vps-arno      Running         Running 45 minutes ago                        
+8jsspnwr0juf   tp9_api.2           clemoudo/admin2:stack-api-latest             vps-liam      Running         Running 3 minutes ago                         
+uzeq57xx6qsz   tp9_db.1            clemoudo/admin2:stack-database-latest        vps-clement   Running         Running 46 minutes ago                        
+jj751hf2go2y   tp9_db.2            clemoudo/admin2:stack-database-latest        vps-arno      Running         Running 4 minutes ago                         
+7mm0sldbs7og   tp9_front.1         clemoudo/admin2:stack-front-latest           vps-liam      Running         Running 46 minutes ago                        
+gfc5dt3amf33   tp9_front.2         clemoudo/admin2:stack-front-latest           vps-clement   Running         Running 4 minutes ago                         
+fiqj90cbpqa5   tp9_redis.1         redis:alpine                                 vps-clement   Running         Running 46 minutes ago                        
+liy4onqyqj0z   tp9_redis.2         redis:alpine                                 vps-liam      Running         Running 4 minutes ago                         
+w9jfn50n60r7   tp9_reverse.1       clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Running         Running 45 minutes ago                        
+203xcsngb7a4    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 45 minutes ago    "task: non-zero exit (1)"
+lp14751z3745    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 46 minutes ago    "task: non-zero exit (1)"
+tdedofmicwbh    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 46 minutes ago    "task: non-zero exit (1)"
+4yhl9hxa4ybh    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 46 minutes ago    "task: non-zero exit (1)"
+rkaabyvm9xse   tp9_reverse.2       clemoudo/admin2:stack-reverse_proxy-latest   vps-liam      Running         Running 4 minutes ago
+```
+
+L'augmentation du nombre de replicas n'a pas amélioré les perf
+```
+$ time wget -r www.m1-1.ephec-ti.be
+--2025-04-23 10:45:43--  http://www.m1-1.ephec-ti.be/
+Resolving www.m1-1.ephec-ti.be (www.m1-1.ephec-ti.be)... 54.36.181.67
+Connecting to www.m1-1.ephec-ti.be (www.m1-1.ephec-ti.be)|54.36.181.67|:80... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 5584 (5.5K) [text/html]
+Saving to: ‘www.m1-1.ephec-ti.be/index.html’
+
+www.m1-1.ephec-ti.be/index.html        100%[============================================================================>]   5.45K  --.-KB/s    in 0s
+
+2025-04-23 10:45:43 (194 MB/s) - ‘www.m1-1.ephec-ti.be/index.html’ saved [5584/5584]
+
+Loading robots.txt; please ignore errors.
+--2025-04-23 10:45:43--  http://www.m1-1.ephec-ti.be/robots.txt
+Reusing existing connection to www.m1-1.ephec-ti.be:80.
+HTTP request sent, awaiting response... 404 Not Found
+2025-04-23 10:45:43 ERROR 404: Not Found.
+
+--2025-04-23 10:45:43--  http://www.m1-1.ephec-ti.be/5mo.jpg
+Reusing existing connection to www.m1-1.ephec-ti.be:80.
+HTTP request sent, awaiting response... 200 OK
+Length: 5037874 (4.8M) [image/jpeg]
+Saving to: ‘www.m1-1.ephec-ti.be/5mo.jpg’
+
+www.m1-1.ephec-ti.be/5mo.jpg           100%[============================================================================>]   4.80M   300KB/s    in 17s
+
+2025-04-23 10:45:59 (297 KB/s) - ‘www.m1-1.ephec-ti.be/5mo.jpg’ saved [5037874/5037874]
+
+FINISHED --2025-04-23 10:45:59--
+Total wall clock time: 17s
+Downloaded: 2 files, 4.8M in 17s (297 KB/s)
+
+real    0m16.166s
+user    0m0.058s
+sys     0m0.193s
+```
+
