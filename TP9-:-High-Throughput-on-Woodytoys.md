@@ -261,10 +261,84 @@ docker push $repo:stack-front-latest
 echo "✅ Version $version pushed for all services"
 ```
 
+J'ai adapté le fichier docker-compose.yml pour le déploiement docker stack
+```
+services:
+  db:
+    image: clemoudo/admin2:stack-database-latest
+    cap_add:
+      - SYS_NICE
+    restart: always
+    environment:
+      - MYSQL_DATABASE=woody
+      - MYSQL_ROOT_PASSWORD=pass
+    ports:
+      - '3306:3306'
+
+  api:
+    image: clemoudo/admin2:stack-api-latest
+    restart: always
+    links:
+      - "db"
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+
+  front:
+    image: clemoudo/admin2:stack-front-latest
+
+  reverse:
+    image: clemoudo/admin2:stack-reverse_proxy-latest
+    ports:
+      - "80:8080"
+    depends_on:
+      - front
+      - api
+```
+
+Je lance le docker stack
+```
+$ docker stack deploy -c docker-compose.yml tp9
+Ignoring unsupported options: links, restart
+
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+Creating network tp9_default
+Creating service tp9_reverse
+Creating service tp9_db
+Creating service tp9_api
+Creating service tp9_redis
+Creating service tp9_front
+```
+
+On peut vérifier que le stack est lancé
+```
+$ docker stack ls
+NAME      SERVICES
+tp9       5
+```
+
+On peut aussi vérifier l'exécution des différents services
+```
+$ docker stack ps tp9
+ID             NAME                IMAGE                                        NODE          DESIRED STATE   CURRENT STATE                     ERROR                       PORTS
+vzbf1hg569tz   tp9_api.1           clemoudo/admin2:stack-api-latest             vps-arno      Running         Running 4 seconds ago                         
+uzeq57xx6qsz   tp9_db.1            clemoudo/admin2:stack-database-latest        vps-clement   Running         Running about a minute ago                    
+7mm0sldbs7og   tp9_front.1         clemoudo/admin2:stack-front-latest           vps-liam      Running         Running 59 seconds ago                        
+fiqj90cbpqa5   tp9_redis.1         redis:alpine                                 vps-clement   Running         Running about a minute ago                    
+w9jfn50n60r7   tp9_reverse.1       clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Running         Starting less than a second ago               
+203xcsngb7a4    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 5 seconds ago              "task: non-zero exit (1)"
+lp14751z3745    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 12 seconds ago             "task: non-zero exit (1)"
+tdedofmicwbh    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 19 seconds ago             "task: non-zero exit (1)"
+4yhl9hxa4ybh    \_ tp9_reverse.1   clemoudo/admin2:stack-reverse_proxy-latest   vps-arno      Shutdown        Failed 26 seconds ago             "task: non-zero exit (1)"
+```
+
 Voila le résultat de la commande `time wget -r www.m1-1.ephec-ti.be`
 ```
 $ time wget -r www.m1-1.ephec-ti.be
---2025-04-23 09:44:01--  http://www.m1-1.ephec-ti.be/
+--2025-04-23 10:09:29--  http://www.m1-1.ephec-ti.be/
 Resolving www.m1-1.ephec-ti.be (www.m1-1.ephec-ti.be)... 54.36.181.67
 Connecting to www.m1-1.ephec-ti.be (www.m1-1.ephec-ti.be)|54.36.181.67|:80... connected.
 HTTP request sent, awaiting response... 200 OK
@@ -273,30 +347,40 @@ Saving to: ‘www.m1-1.ephec-ti.be/index.html’
 
 www.m1-1.ephec-ti.be/index.html        100%[============================================================================>]   5.45K  --.-KB/s    in 0s
 
-2025-04-23 09:44:01 (139 MB/s) - ‘www.m1-1.ephec-ti.be/index.html’ saved [5584/5584]
+2025-04-23 10:09:29 (287 MB/s) - ‘www.m1-1.ephec-ti.be/index.html’ saved [5584/5584]
 
 Loading robots.txt; please ignore errors.
---2025-04-23 09:44:00--  http://www.m1-1.ephec-ti.be/robots.txt
+--2025-04-23 10:09:29--  http://www.m1-1.ephec-ti.be/robots.txt
 Reusing existing connection to www.m1-1.ephec-ti.be:80.
 HTTP request sent, awaiting response... 404 Not Found
-2025-04-23 09:44:00 ERROR 404: Not Found.
+2025-04-23 10:09:29 ERROR 404: Not Found.
 
---2025-04-23 09:44:00--  http://www.m1-1.ephec-ti.be/5mo.jpg
+--2025-04-23 10:09:29--  http://www.m1-1.ephec-ti.be/5mo.jpg
 Reusing existing connection to www.m1-1.ephec-ti.be:80.
 HTTP request sent, awaiting response... 200 OK
 Length: 5037874 (4.8M) [image/jpeg]
 Saving to: ‘www.m1-1.ephec-ti.be/5mo.jpg’
 
-www.m1-1.ephec-ti.be/5mo.jpg           100%[============================================================================>]   4.80M   285KB/s    in 17s
+www.m1-1.ephec-ti.be/5mo.jpg           100%[============================================================================>]   4.80M   107KB/s    in 27s
 
-2025-04-23 09:44:17 (298 KB/s) - ‘www.m1-1.ephec-ti.be/5mo.jpg’ saved [5037874/5037874]
+2025-04-23 10:09:55 (184 KB/s) - ‘www.m1-1.ephec-ti.be/5mo.jpg’ saved [5037874/5037874]
 
-FINISHED --2025-04-23 09:44:17--
-Total wall clock time: 17s
-Downloaded: 2 files, 4.8M in 17s (298 KB/s)
+FINISHED --2025-04-23 10:09:55--
+Total wall clock time: 27s
+Downloaded: 2 files, 4.8M in 27s (184 KB/s)
 
-real    0m16.316s
-user    0m0.013s
-sys     0m0.135s
+real    0m26.269s
+user    0m0.044s
+sys     0m0.274s
 ```
 
+On peut voir les services lancés dans le swarm
+```
+$ docker service ls
+ID             NAME          MODE         REPLICAS   IMAGE                                        PORTS
+kkqy0pzweyyq   tp9_api       replicated   1/1        clemoudo/admin2:stack-api-latest
+41vids263y2m   tp9_db        replicated   1/1        clemoudo/admin2:stack-database-latest        *:3306->3306/tcp
+oze5pocsvb1o   tp9_front     replicated   1/1        clemoudo/admin2:stack-front-latest
+ka641tsljyge   tp9_redis     replicated   1/1        redis:alpine                                 *:6379->6379/tcp
+taoe0u98554n   tp9_reverse   replicated   1/1        clemoudo/admin2:stack-reverse_proxy-latest   *:80->8080/tcp
+```
