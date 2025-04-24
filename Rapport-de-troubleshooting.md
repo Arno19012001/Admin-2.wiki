@@ -298,6 +298,8 @@ Pour le `dns`
 Pour le `troubleshooting-web-1`
 1. `curl http://www.m1-1.ephec-ti.be:8080` => échec de la connexion au serveur
 2. `nmap -nP 54.36.181.67` => le port 8080 ne doit pas être visible
+3. capture Wireshark => la connexion au port 8080 ne doit pas aboutir
+4. (bonus) essai dans le navigateur => la page ne doit pas s'afficher
 
 ## Vérification
 
@@ -349,6 +351,10 @@ curl: (28) Failed to connect to www.m1-1.ephec-ti.be port 8080 after 130422 ms: 
 
 2. `nmap -nP 54.36.181.67` => voir le résultat pour le dns [ici](#pour-le-dns)
 
-3. (bonus) Essai de chargement de la page dans le navigateur
+3. Capture Wireshark
+
+![image](https://github.com/user-attachments/assets/527012ac-f0db-4a5f-821f-71ce1616cfcb)
+
+4. (bonus) Essai de chargement de la page dans le navigateur
   
 ![Capture d'écran 2025-04-23 203734](https://github.com/user-attachments/assets/292c1146-d068-43f0-a860-ce1b847c9781)
