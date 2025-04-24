@@ -189,10 +189,15 @@ Donner les étapes pour corriger le bug.
 # 5. Validation
 
 ## Procédure
-Documentez les étapes d' procédure de validation pour s'assurer que le bug est bien solutionné.  
-1.  Commande 1 - résultat attendu
-2. Commande 2 - résultat attendu
-3. ... 
+Voici les différentes étapes de validation (que pour le conteneur `dns` qui est sencé marcher et pour le conteneur `troubleshooting-web-1` qui n'est pas sencé être visible).
+
+Pour le `dns`
+1. `dig www.m1-1.ephec-ti.be` => RR de type A dont l'ip correspond à celui de mon vps
+2. `nmap -nP 54.36.181.67` => seul le port 53 en tcp et udp doit être visible depuis l'extérieur
+
+Pour le `troubleshooting-web-1`
+1. `curl http://www.m1-1.ephec-ti.be:8080` => échec de la connection au serveur
+2. `nmap -nP 54.36.181.67` => le port 8080 ne doit pas être visible
 
 ## Vérification
 - Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
