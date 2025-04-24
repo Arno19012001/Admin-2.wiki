@@ -174,17 +174,116 @@ Nmap done: 1 IP address (1 host up) scanned in 5.51 seconds
 - Commande : `sudo iptables -L -n -v | less`
 - Résultat : on peut voir que Docker a injecté des règles dans la chaîne DOCKER qui précèdent celles de ufw
 - Conclusion : Docker utilise ses propres règles iptables et insère ses chaînes avant les règles ufw.
- 
 
 # 3. Explication du problème 
-Détaillez ici ce qui posait problème  : 
-- Le bug en lui-même : ligne de config erronnée, opération non effectuée, ... 
-	- Ex : le serveur DNS n'a pas été redémarré après modification du fichier de zone
-- L'explication : pourquoi cette erreur a mené aux symptômes observés.  
-	- Ex : Tant que les configurations ne sont pas rechargées par ex. par un redémarrage, le serveur continue sur la version du fichier de zone qu'il a en mémoire, sans tenir compte des changements effectués sur le disque.  
+
+### Le bug
+Docker utilise iptables pour permettre aux conteneurs d’être accessibles de l’extérieur. Mais il le fait en dehors du contrôle de ufw, car ufw ne gère pas ces chaînes personnalisées (comme DOCKER ou DOCKER-USER) par défaut.
+
+### Pourquoi cela cause le bug ?
+Même si ufw est actif et bien configuré, les paquets peuvent être acceptés par les chaînes DOCKER avant d’être examinés par les chaînes gérées par ufw.
 
 # 4. Correction du bug
-Donner les étapes pour corriger le bug. 
+
+> Note : voir ce [forum docker](https://forums.docker.com/t/docker-bypasses-ufw-security/102737) ainsi que ce [repo github](https://github.com/chaifeng/ufw-docker/blob/master/README.md#solving-ufw-and-docker-issues) qui règlent ce problème bien connu de docker. \
+> La solution trouvée nécessite de ne modifier que la config de ufw, ainsi la config de docker reste inchangée et docker pourra continuer à utiliser iptables pour gérer ces réseaux. \
+> Dans notre cas, je vais me contenter d'utiliser l'outils mis à disposition :  `ufw-docker`.
+
+## 4.1. Installation de ufw-docker
+
+Téléchargez le script : 
+```
+sudo wget -O /usr/local/bin/ufw-docker \
+  https://github.com/chaifeng/ufw-docker/raw/master/ufw-docker
+sudo chmod +x /usr/local/bin/ufw-docker
+```
+
+La commande qui suit va modifier la config de `ufw` : 
+```
+sudo ufw-docker install
+```
+
+Il faut ensuite redémarrer `ufw` avec :
+
+	sudo ufw reload
+
+<details>
+	<summary><h3 style="display:inline-block;">Commandes utiles</h3></summary>
+
+> Note : copier-coller de la page github [ici](https://github.com/chaifeng/ufw-docker/blob/master/README.md#usage)
+
+Show help
+
+    ufw-docker help
+
+Check the installation of firewall rules in UFW configurations
+
+    ufw-docker check
+
+Update UFW configurations, add the necessary firewall rules
+
+    ufw-docker install
+
+Show the current firewall allowed forward rules
+
+    ufw-docker status
+
+List all firewall rules related to container `httpd`
+
+    ufw-docker list httpd
+
+Expose the port `80` of the container `httpd`
+
+    ufw-docker allow httpd 80
+
+Expose the `443` port of the container `httpd` and the protocol is `tcp`
+
+    ufw-docker allow httpd 443/tcp
+
+Expose the `443` port of the container `httpd` and the protocol is `tcp` and the network is `foobar-external-network` when the container `httpd` is attached to multiple networks
+
+    ufw-docker allow httpd 443/tcp foobar-external-network
+
+Expose all published ports of the container `httpd`
+
+    ufw-docker allow httpd
+
+Remove all rules related to the container `httpd`
+
+    ufw-docker delete allow httpd
+
+Remove the rule which port is `443` and protocol is `tcp` for the container `httpd`
+
+    ufw-docker delete allow httpd 443/tcp
+
+Expose the port `80` of the service `web`
+
+    docker service create --name web --publish 8080:80 httpd:alpine
+
+    ufw-docker service allow web 80
+    # or
+    ufw-docker service allow web 80/tcp
+
+Remove rules from all nodes related to the service `web`
+
+    ufw-docker service delete allow web
+
+</details>
+
+## 4.2. Ajout de règles ufw-docker
+
+Pour commencer, j'ajoute le conteneur `dns` avec cette commande :
+
+	sudo ufw-docker allow dns
+
+Voila le résultat de la commande `sudo ufw-docker status` après l'ajout :
+
+	$ sudo ufw-docker status
+	/usr/local/bin/ufw-docker: line 7: warning: setlocale: LC_ALL: cannot change locale (en_US.UTF-8)
+	[15] 172.17.0.2 53/tcp          ALLOW FWD   Anywhere                   # allow dns 53/tcp bridge
+	[16] 172.17.0.2 53/udp          ALLOW FWD   Anywhere                   # allow dns 53/udp bridge
+
+Je vais faire de même pour les autres conteneurs qui ont besoin d'exposer publiquement leurs ports bindés.
 
 # 5. Validation
 
@@ -251,4 +350,5 @@ curl: (28) Failed to connect to www.m1-1.ephec-ti.be port 8080 after 130422 ms: 
 2. `nmap -nP 54.36.181.67` => voir le résultat pour le dns [ici](#pour-le-dns)
 
 3. (bonus) Essai de chargement de la page dans le navigateur
-![page inaccessible](image.png)  
+  
+![Capture d'écran 2025-04-23 203734](https://github.com/user-attachments/assets/292c1146-d068-43f0-a860-ce1b847c9781)
