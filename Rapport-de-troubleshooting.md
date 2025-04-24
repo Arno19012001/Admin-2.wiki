@@ -115,21 +115,66 @@ On voit bien que le port 8080 est visible bien qu'il ne soit pas accepté dans m
 
 # 2. Analyse du problème
 
-Dans cette section, vous listez systématiquement tous les symptômes collectés.  Pour chaque étape, vous donnez, brièvement mais précisément : 
-- la commande ou l'outil utilisé, et dans quel contexte (machine source et machine cible notamment)
-- le résultat obtenu  (screenshot)
-- la conclusion que vous tirez de cette étape d'analyse
+## 2.1. Premier symptôme
 
-## Exemple de premier symptôme
-- Commande : depuis un poste client sur Internet, effectuer un ```ping www.lx-y.ephec-ti.be```. 
-- Résultat obtenu : 100% de perte, request timeout
+- Commande : depuis ma machine personnelle, j'exécute cette commande `nmap -nP 54.36.181.67` qui scanne les ports ouverts sur mon vps.
+- Résultat obtenu : 
+```
+$ nmap -nP 54.36.181.67
+Warning:  You are not root -- using TCP pingscan rather than ICMP
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-04-13 12:42 CEST
+Nmap scan report for 54.36.181.67
+Host is up (0.046s latency).
+Not shown: 992 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+53/tcp   open  domain
+80/tcp   open  http
+143/tcp  open  imap
+443/tcp  open  https
+465/tcp  open  smtps
+587/tcp  open  submission
+993/tcp  open  imaps
+8080/tcp open  http-proxy        # ce port n'est pas sencé être visible
+
+Nmap done: 1 IP address (1 host up) scanned in 5.51 seconds
+```
+
 - Conclusions : 
-	- Le ping a pu partir vers une adresse IP => La résolution DNS a renvoyé une adresse
-	- Le ping n'est pas revenu => l'hôte est down ou les messages ICMP sont filtrés.  
-## Second symptome
-- Commande : ....
-- Résultat obtenu : ... 
-- Conclusions : .... 
+	- On voit bien que le port 8080 est visible bien qu'il ne soit pas accepté dans mes règles `ufw`
+	- Le port bindé par docker bypass le firewall
+
+## 2.2. Deuxième symptôme
+
+- Commande : depuis un poste client sur internet, effectuer un `curl http://www.m1-1.ephec-ti.be:8080`
+- Résultat obtenu : 
+```
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echec de ufw</title>
+</head>
+<body>
+    <h1><strong>Echec de ufw</strong></h1>
+    <p>Numéro de groupe : <strong>m1-1</strong></p>
+</body>
+</html>
+```
+- Conclusion : la communication passe bien jusqu'au conteneur web et je reçois bien la reponse.
+
+## Troisième symptome
+
+- Commande : depuis le serveur (vps) qui héberge le conteneur, effectuer un `docker logs troubleshooting-web-1`
+- Résultat obtenu : `[54.36.181.67] 20.163.15.177 [23/Apr/2025:09:23:08 +0000] 200"GET / HTTP/1.1" 301`
+- Conclusion : Le conteneur reçois la requête
+
+## 2.4. Quatrième symptôme
+
+- Commande : `sudo iptables -L -n -v | less`
+- Résultat : on peut voir que Docker a injecté des règles dans la chaîne DOCKER qui précèdent celles de ufw
+- Conclusion : Docker utilise ses propres règles iptables et insère ses chaînes avant les règles ufw.
+ 
 
 # 3. Explication du problème 
 Détaillez ici ce qui posait problème  : 
