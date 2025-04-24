@@ -355,6 +355,8 @@ curl: (28) Failed to connect to www.m1-1.ephec-ti.be port 8080 after 130422 ms: 
 
 ![image](https://github.com/user-attachments/assets/527012ac-f0db-4a5f-821f-71ce1616cfcb)
 
+On peut voir ici que mon pc essaie de se connecter au port 8080 en tcp de mon vps (54.36.181.67). La connexion tcp n'aboutit pas (=> pas de réponse au [SYN]) car le port 8080 n'est plus visible ni accessible depuis l'extérieur.
+
 4. (bonus) Essai de chargement de la page dans le navigateur
   
 ![Capture d'écran 2025-04-23 203734](https://github.com/user-attachments/assets/292c1146-d068-43f0-a860-ce1b847c9781)
