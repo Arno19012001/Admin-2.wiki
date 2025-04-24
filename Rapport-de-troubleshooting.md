@@ -161,13 +161,13 @@ Nmap done: 1 IP address (1 host up) scanned in 5.51 seconds
 </body>
 </html>
 ```
-- Conclusion : la communication passe bien jusqu'au conteneur web et je reçois bien la reponse.
+- Conclusion : la communication passe bien jusqu'au conteneur web et je reçois bien la réponse.
 
-## Troisième symptome
+## Troisième symptôme
 
-- Commande : depuis le serveur (vps) qui héberge le conteneur, effectuer un `docker logs troubleshooting-web-1`
+- Commande : depuis le serveur (vps) qui héberge le conteneur, effectuez un `docker logs troubleshooting-web-1`
 - Résultat obtenu : `[54.36.181.67] 20.163.15.177 [23/Apr/2025:09:23:08 +0000] 200"GET / HTTP/1.1" 301`
-- Conclusion : Le conteneur reçois la requête
+- Conclusion : Le conteneur reçoit la requête
 
 ## 2.4. Quatrième symptôme
 
@@ -190,14 +190,14 @@ Donner les étapes pour corriger le bug.
 
 ## Procédure
 
-Voici les différentes étapes de validation (que pour le conteneur `dns` qui est sencé marcher et pour le conteneur `troubleshooting-web-1` qui n'est pas sencé être visible).
+Voici les différentes étapes de validation (que pour le conteneur `dns` qui est censé marcher et pour le conteneur `troubleshooting-web-1` qui n'est pas censé être visible).
 
 Pour le `dns`
 1. `dig www.m1-1.ephec-ti.be` => RR de type A dont l'ip correspond à celui de mon vps
 2. `nmap -nP 54.36.181.67` => seul le port 53 en tcp et udp doit être visible depuis l'extérieur
 
 Pour le `troubleshooting-web-1`
-1. `curl http://www.m1-1.ephec-ti.be:8080` => échec de la connection au serveur
+1. `curl http://www.m1-1.ephec-ti.be:8080` => échec de la connexion au serveur
 2. `nmap -nP 54.36.181.67` => le port 8080 ne doit pas être visible
 
 ## Vérification
