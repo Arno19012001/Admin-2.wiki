@@ -189,6 +189,7 @@ Donner les étapes pour corriger le bug.
 # 5. Validation
 
 ## Procédure
+
 Voici les différentes étapes de validation (que pour le conteneur `dns` qui est sencé marcher et pour le conteneur `troubleshooting-web-1` qui n'est pas sencé être visible).
 
 Pour le `dns`
@@ -200,4 +201,54 @@ Pour le `troubleshooting-web-1`
 2. `nmap -nP 54.36.181.67` => le port 8080 ne doit pas être visible
 
 ## Vérification
-- Appliquez votre procédure et prouvez, en copiant ou en montrant un screenshot du résultat de chaque commande, que votre problème est résolu.  
+
+### Pour le `dns`
+1. `dig www.m1-1.ephec-ti.be`
+```
+$ dig www.m1-1.ephec-ti.be
+; <<>> DiG 9.18.30-0ubuntu0.24.04.2-Ubuntu <<>> www.m1-1.ephec-ti.be
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 51003
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;www.m1-1.ephec-ti.be.          IN      A
+
+;; ANSWER SECTION:
+www.m1-1.ephec-ti.be.   86400   IN      A       54.36.181.67
+
+;; Query time: 41 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Wed Apr 23 20:05:41 CEST 2025
+;; MSG SIZE  rcvd: 65
+```
+
+2. `nmap -nP 54.36.181.67`
+```
+$ nmap -nP 54.36.181.67
+Warning:  You are not root -- using TCP pingscan rather than ICMP
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2025-04-23 20:05 CEST
+Nmap scan report for 54.36.181.67
+Host is up (0.018s latency).
+Not shown: 999 filtered tcp ports (no-response)
+PORT    STATE  SERVICE
+53/tcp  open   domain
+
+
+Nmap done: 1 IP address (1 host up) scanned in 5.01 seconds
+```
+
+### Pour le `troubleshooting-web-1`
+1. `curl http://www.m1-1.ephec-ti.be:8080`
+```
+$ curl http://www.m1-1.ephec-ti.be:8080
+curl: (28) Failed to connect to www.m1-1.ephec-ti.be port 8080 after 130422 ms: Couldn't connect to server
+```
+
+2. `nmap -nP 54.36.181.67` => voir le résultat pour le dns [ici](#pour-le-dns)
+
+3. (bonus) Essai de chargement de la page dans le navigateur
+![page inaccessible](image.png)  
