@@ -332,7 +332,7 @@ Voici un exemple de configuration :
     image: clemoudo/admin2:stack-api-latest
     restart: always
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/api/misc/time"]
+      test: ["CMD", "curl", "-f", "http://localhost:5000/api/misc/time"]
       interval: 30s
       timeout: 10s
       retries: 3
