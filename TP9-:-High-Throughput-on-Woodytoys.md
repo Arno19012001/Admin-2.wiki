@@ -532,7 +532,7 @@ if __name__ == "__main__":
 
 La mise en cache des requêtes gourmandes telles que `last` et `heavy` a permis de grandement améliorer les performances.
 
-![alt text](image-1.png)
+![Capture d'écran 2025-05-07 121333](https://github.com/user-attachments/assets/30a533f5-3e68-4474-82ce-18256b3d9e1c)
 
 ## 3. CDN
 
@@ -540,9 +540,9 @@ Après avoir créé un compte sur _gcore_ et modifier le chemin des ressources s
 
 On peut voir que l'on est passé de 18s à 2s.
 
-![alt text](image-4.png)
+![Capture d'écran 2025-05-07 132349](https://github.com/user-attachments/assets/1d3cc9d9-be12-4f8f-a176-4140ec0181e7)
 
-![alt text](image-3.png)
+![Capture d'écran 2025-05-07 131926](https://github.com/user-attachments/assets/957375b5-52b8-4ddb-b1b1-d36642e35a24)
 
 ## 4. Database
 
