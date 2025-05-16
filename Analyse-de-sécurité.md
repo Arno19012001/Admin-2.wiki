@@ -287,9 +287,9 @@ Dans notre cas, l'entreprise fictive "woodytoys" n'a que très peu de données e
 > **Définition** \
 > Il s’agit de la durée maximum admissible d’indisponibilité d’un système informatique. Cette durée inclura la détection, l’analyse, la réaction et la mise en oeuvre des plans de secours, jusqu’au rétablissement du fonctionnement de la ressource considérée.
 
-Dans notre cas, aucun service nécessite de disponibilité critique. N'ayant aucun réel client, nos services doivent seulement être accessibles lors des démos. Il est tout de même préférable d'avoir un RTO, le plus court possible. Pour notre besoin, un RTO de 2h serait correct.
+Dans notre cas, aucun service nécessite de disponibilité critique. N'ayant aucun réel client, nos services doivent seulement être accessibles lors des démos. Il est tout de même préférable d'avoir un RTO. Pour notre besoin, un RTO de 48h serait correct.
 
-## 5.2. Détection
+## 5.2. Déteciton
 
 Il est nécessaire d'avoir des outils dans les contre-mesures permettant la surveillance du trafic et la prévention d'intrusions.
 
