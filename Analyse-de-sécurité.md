@@ -22,8 +22,9 @@
 
 > Note : notre vps est hébergé chez OVH
 
-Liste des différentes vulnérabilités :
-1. Panne matérielle : défaillance d'un composant pouvant mener à une interruption du service?
+### Vulnérabilités physiques
+
+1. Panne matérielle : défaillance d'un composant pouvant mener à une interruption du service
 2. Accès physique non autorisé : intrusion dans la salle serveur par une personne non habilitée.
 3. Catastrophes naturelles : inondations, tremblement de terre,... qui peuvent endommager le matériel. 
 4. Défaillance de l'infrastructure de réseau : panne d'un ou plusieurs équipements réseau entrainant une perte de connection.
@@ -32,6 +33,14 @@ Liste des différentes vulnérabilités :
 7. Services exposés : des services accessibles depuis internet et mal sécurisés représentent un risque.
 
 > ChatGPT : Ne connaissant pas bien le monde de l'hebergement, ChatGPT à rédigé cette liste. [Lien du prompt](https://chatgpt.com/share/6801441b-281c-8012-8859-e461d682b4a1)
+
+
+### Vulnérabilités réseau du VPS
+
+1. Accès SSH exposé à Internet : bien que le port ait été déplacé, il reste accessible publiquement et vulnérable à des attaques par force brute.
+2. Absence de bastion/jump host : l’accès se fait directement au VPS sans passer par une passerelle sécurisée.
+3. Aucune authentification forte : l’accès SSH ne dispose pas de second facteur (2FA).
+4. Services exposés sans restriction IP : HTTP, Mail, etc. sont accessibles depuis l’extérieur.
 
 ## 2.2. Base de données
 
