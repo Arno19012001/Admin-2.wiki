@@ -18,56 +18,61 @@
 
 > Note : tous les services sont vulnérables au DDos et à l'abscence de mises à jour. C'est valable pour le vps comme pour les services conteneurisés (dns, mail, web).
 
-## 2.1. vps
+## 2.1. Vps
 
 > Note : notre vps est hébergé chez OVH
 
-Liste des différentes vulnérabilités :
-1. Panne matérielle : défaillance d'un composant pouvant mener à une interruption du service?
-2. Accès physique non autorisé : intrusion dans la salle serveur par une personne non habilitée.
-3. Catastrophes naturelles : inondations, tremblement de terre,... qui peuvent endommager le matériel. 
-4. Défaillance de l'infrastructure de réseau : panne d'un ou plusieurs équipements réseau entrainant une perte de connection.
-5. Incidents de sécurité physiques : vandalisme, cambriolage,...
-6. Mots de passe faibles : c'est un risque si ils peuvent être brut forcé facilement.
-7. Services exposés : des services accessibles depuis internet et mal sécurisés représentent un risque.
+### Vulnérabilités physiques
 
-> ChatGPT : Ne connaissant pas bien le monde de l'hebergement, ChatGPT à rédigé cette liste. [Lien du prompt](https://chatgpt.com/share/6801441b-281c-8012-8859-e461d682b4a1)
+- Vol de la machine
+- Accès à la machine
+- Redémarrage avec une clé USB
+
+> Ces vulnérabilités concernent surtout des serveurs physiques. Dans notre cas (VPS hébergé), ces risques sont réduits.
+
+---
+
+### Vulnérabilités réseau du VPS
+
+- Accès SSH exposé à Internet : bien que le port ait été déplacé, il reste accessible publiquement et vulnérable à des attaques par force brute.
+- Absence de bastion/jump host : l’accès se fait directement au VPS sans passer par une passerelle sécurisée.
+- Aucune authentification forte : l’accès SSH ne dispose pas de second facteur (2FA).
+- Services exposés sans restriction IP : HTTP, Mail, etc. sont accessibles depuis l’extérieur.
+
+> Ces vulnérabilités justifient la mise en place de contre-mesures dans le TP3 : fail2ban, changement de port, firewall, etc.
 
 ## 2.2. Base de données
 
-1. Exposition du port mariadb :  DB accessible depuis l'extérieur donc vulnérable.
-2. Mauvaise isolation inter-conteneur : un conteneur peut accéder aux données d'un autre conteneur.
-3. Identifiants stockés en clair : mots de passe visibles dans les fichiers/codes.
-4. Volumes non sécurisés : données non chiffrées ou accessible sans restriction.
-5. Utilisation du compte root : tous les privilèges, risque si le compte est compromis.
+- Manque de segmentation des accès : tous les services utilisent le même compte pour accéder à la base.
+- Connexions non chiffrées : même si le trafic est interne, un attaquant dans le réseau pourrait intercepter des données sensibles.
+- Données sensibles mal protégées : les sauvegardes ou exports peuvent contenir des informations critiques en clair.
 
 > Note : Nous utilisons une instance de mariadb conteneurisée
 
 ## 2.3. Mailbox 
 
-1. Volumes non sécurisés : boîtes mail stockées sans chiffrement.
-2. Open relay : serveur mail qui permet l’envoi de mails sans contrôle.
-3. Comptes mail mal sécurisés : mots de passe faibles ou absence d’authentification forte.
+- Volumes non sécurisés : boîtes mail stockées sans chiffrement.
+- Open relay : serveur mail qui permet l’envoi de mails sans contrôle.
+- Comptes mail mal sécurisés : mots de passe faibles ou absence d’authentification forte.
 
 ## 2.4. Service mail
 
-1. Absence de chiffrement : les mails peuvent être interceptés en clair.
-2. Mauvaise configuration des protocoles SPF, DKIM ou DMARC : risque de spoofing (usurpation d'une adresse email)
-3. Abscence d'anti-spam (SpamAssassin) : spams non filtrés, risque de fishing.
+- Brute force sur les comptes : les ports d’envoi/authentification sont exposés, un attaquant peut essayer des mots de passe jusqu’à réussir.
+- Mauvaise configuration : un relai ouvert permettrait d’utiliser le serveur pour envoyer du spam.
+- Mauvaise authentification : sans SPF, DKIM, DMARC bien configurés, les mails peuvent être rejetés ou falsifiés.
 
 ## 2.5. Services dns
 
-1. Injection d'informations falsifiées : cache poisonning.
-2. Tunnelling : utilisation du DNS pour contourner le pare-feu.
-3. Abscence de DNSSEC : aucune vérification de l'authenticité des réponse DNS.
-4. Fuite d'informations par transfert de zone : un attaquant peut obtenir la liste des domaines internes.
+- Cache poisoning : si le serveur DNS accepte des requêtes externes ou n’est pas protégé, il peut être ciblé par une attaque de type empoisonnement de cache.
+- Manque de DNSSEC : les réponses DNS ne sont pas signées, ce qui les rend falsifiables.
+- Mauvaise configuration possible : peut exposer des informations internes ou répondre à des requêtes récursives non sécurisées.
 
 ## 2.6. Services web
 
-1. Mauvais contrôle d’accès : des utilisateurs ont accès à des ressources non autorisées.
-2. Failles cryptographiques : utilisations d'algorithmes mal implantés.  
-3. Mauvaises configurations de sécurité : options serveurs non sécurisées.
-4. Surveillance insuffisante : pas de logs ou d'alertes.
+- Mauvais contrôle d’accès : des utilisateurs peuvent accéder à des pages ou ressources auxquelles ils ne devraient pas avoir accès (ex : pages d’administration sans authentification).
+- Failles cryptographiques : le serveur ou les applications peuvent utiliser des algorithmes obsolètes ou mal configurés (ex : SSLv3, MD5), mettant en péril la confidentialité.
+- Mauvaises configurations de sécurité : des options par défaut ou mal paramétrées (ex : directory listing activé, pas de headers HTTP) peuvent exposer des données sensibles ou faciliter des attaques.
+- Surveillance insuffisante : absence de journalisation ou d’alertes en cas d’anomalie, ce qui empêche de détecter ou réagir rapidement à une attaque.
 
 > Note : reprise des menaces du cours théorique.
 
@@ -76,7 +81,7 @@ Liste des différentes vulnérabilités :
 
 1. DDoS : risque de dénis de services. La probabilité est faible étant donné la taille de notre infrastructure (3 services).
 
-2. Logiciel non-mis à jour : risque de failles logicielles non-corrigées et d'intrusion dans le système. La probabilité est élevée car les versions des logiciels utilisés pour nos services ne sont pas forcément les plus récentes. En effet, même les publieurs d'images vérifiées n'utilisent pas toujours les dernières versions.
+2. Logiciel non-mis à jour : risque de failles logicielles non corrigées et d'intrusion dans le système. La probabilité est élevée car les versions des logiciels utilisés pour nos services ne sont pas forcément les plus récentes. En effet, même les publieurs d'images vérifiées n'utilisent pas toujours les dernières versions.
 
 ## 3.1. vps
 
