@@ -23,11 +23,13 @@
 > Note : notre vps est hébergé chez OVH
 
 Liste des différentes vulnérabilités :
-1. Panne matérielle
-2. Accès physique non autorisé
-3. Catastrophes naturelles
-4. Défaillance de l'infrastructure de réseau
-5. Incidents de sécurité physiques
+1. Panne matérielle : défaillance d'un composant pouvant mener à une interruption du service?
+2. Accès physique non autorisé : intrusion dans la salle serveur par une personne non habilitée.
+3. Catastrophes naturelles : inondations, tremblement de terre,... qui peuvent endommager le matériel. 
+4. Défaillance de l'infrastructure de réseau : panne d'un ou plusieurs équipements réseau entrainant une perte de connection.
+5. Incidents de sécurité physiques : vandalisme, cambriolage,...
+6. Mots de passe faibles : c'est un risque si ils peuvent être brut forcé facilement.
+7. Services exposés : des services accessibles depuis internet et mal sécurisés représentent un risque.
 
 > ChatGPT : Ne connaissant pas bien le monde de l'hebergement, ChatGPT à rédigé cette liste. [Lien du prompt](https://chatgpt.com/share/6801441b-281c-8012-8859-e461d682b4a1)
 
@@ -43,29 +45,29 @@ Liste des différentes vulnérabilités :
 
 ## 2.3. Mailbox 
 
-1. Volumes non sécurisés
-2. Open relay
-3. Comptes mail mal sécurisés
+1. Volumes non sécurisés : boîtes mail stockées sans chiffrement.
+2. Open relay : serveur mail qui permet l’envoi de mails sans contrôle.
+3. Comptes mail mal sécurisés : mots de passe faibles ou absence d’authentification forte.
 
 ## 2.4. Service mail
 
-1. Absence de chiffrement
-2. Mauvaise configuration des protocoles SPF, DKIM ou DMARC
-3. Abscence d'anti-spam (SpamAssassin)
+1. Absence de chiffrement : les mails peuvent être interceptés en clair.
+2. Mauvaise configuration des protocoles SPF, DKIM ou DMARC : risque de spoofing (usurpation d'une adresse email)
+3. Abscence d'anti-spam (SpamAssassin) : spams non filtrés, risque de fishing.
 
 ## 2.5. Services dns
 
-1. Injection d'informations falsifiées
-2. Tunnelling
-3. Abscence de DNSSEC
-4. Fuite d'informations par transfert de zone
+1. Injection d'informations falsifiées : cache poisonning.
+2. Tunnelling : utilisation du DNS pour contourner le pare-feu.
+3. Abscence de DNSSEC : aucune vérification de l'authenticité des réponse DNS.
+4. Fuite d'informations par transfert de zone : un attaquant peut obtenir la liste des domaines internes.
 
 ## 2.6. Services web
 
-1. Mauvais contrôle d’accès
-2. Failles cryptographiques
-3. Mauvaises configurations de sécurité
-4. Surveillance insuffisante
+1. Mauvais contrôle d’accès : des utilisateurs ont accès à des ressources non autorisées.
+2. Failles cryptographiques : utilisations d'algorithmes mal implantés.  
+3. Mauvaises configurations de sécurité : options serveurs non sécurisées.
+4. Surveillance insuffisante : pas de logs ou d'alertes.
 
 > Note : reprise des menaces du cours théorique.
 
