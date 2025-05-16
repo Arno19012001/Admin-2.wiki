@@ -35,11 +35,11 @@ Liste des différentes vulnérabilités :
 
 ## 2.2. Base de données
 
-1. Exposition du port mariadb
-2. Mauvaise isolation inter-conteneur
-3. Identifiants stockés en clair
-4. Volumes non sécurisés
-5. Utilisation du compte root
+1. Exposition du port mariadb :  DB accessible depuis l'extérieur donc vulnérable.
+2. Mauvaise isolation inter-conteneur : un conteneur peut accéder aux données d'un autre conteneur.
+3. Identifiants stockés en clair : mots de passe visibles dans les fichiers/codes.
+4. Volumes non sécurisés : données non chiffrées ou accessible sans restriction.
+5. Utilisation du compte root : tous les privilèges, risque si le compte est compromis.
 
 > Note : Nous utilisons une instance de mariadb conteneurisée
 
