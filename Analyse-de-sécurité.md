@@ -249,41 +249,74 @@
 - Élaboration et tests réguliers d’un plan de gestion des incidents.
 - Sauvegardes automatiques quotidiennes de la base de données via des scripts cron.
 
-### Risques résiduels
-
-- Possibilité d’exploitation de failles zero-day ou d’erreurs humaines.
-- Certaines données critiques ne sont pas encore incluses dans les sauvegardes actuelles.
-- Le temps de restauration peut dépasser 48 heures en cas de panne majeure.
-
-
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
-## 5.1. Evaluation des métriques (RPO, RTO)
-### 5.1.1 Recovery Point Objective (RPO)
+## 5.1. Risques résiduels
+
+Malgré les contre-mesures en place, certaines vulnérabilités persistent :
+
+- **Ouverture temporaire de ports** lors de certaines opérations de maintenance ou de déploiement.
+- **Délai entre la publication des mises à jour et leur application**, pouvant laisser place à l’exploitation de vulnérabilités.
+- **Erreurs humaines** possibles lors de la configuration ou des manipulations système.
+- **Failles zero-day**, par définition inconnues au moment de l’attaque.
+- **Sauvegardes incomplètes** : certains fichiers ou bases secondaires peuvent ne pas être couverts.
+
+## 5.2. Objectifs de reprise : RPO / RTO
+### 5.2.1. RPO (Recovery Point Objective) : **24 heures**
 
 > **Définition** \
 > Durée maximum de données que l’organisation accepte de perdre lors d’une panne. La définition de cette métrique permettra notamment de définir une politique de backup adéquate.
 
-Dans notre cas, l'entreprise fictive "woodytoys" n'a que très peu de données et celles-ci sont en partie statiques. La base de donnée est statique et n'a donc pas de RPO. Il suffit de stocker un backup des données sur un site différent et de récupérer ce backup si la db est corrompue. Pour ce qui est des mailbox, une perte de données serait compromettante pour les utilisateurs. Il est donc primordiale de fixer un RPO et de réaliser des backup régulier. Son RPO pourait être de 24h.
+- Cela signifie que l’on accepte de perdre jusqu’à **24h de données** en cas de sinistre.
+- Justification : les sauvegardes sont planifiées quotidiennement, la base de données évolue régulièrement (ajout de produits, commandes, clients), mais cette fréquence est jugée acceptable dans le contexte actuel.
+- Amélioration possible : mise en place de **sauvegardes différentielles ou incrémentielles** pour réduire le RPO à quelques heures.
 
-### 5.1.2. Recovery Time Objective
+### 5.2.2. RTO (Recovery Time Objective) : **2 heures**
 
 > **Définition** \
 > Il s’agit de la durée maximum admissible d’indisponibilité d’un système informatique. Cette durée inclura la détection, l’analyse, la réaction et la mise en oeuvre des plans de secours, jusqu’au rétablissement du fonctionnement de la ressource considérée.
 
-Dans notre cas, aucun service nécessite de disponibilité critique. N'ayant aucun réel client, nos services doivent seulement être accessibles lors des démos. Il est tout de même préférable d'avoir un RTO, le plus court possible. Pour notre besoin, un RTO de 2h serait correct.
+- Temps visé pour **restaurer l'infrastructure en cas de panne majeure**.
+- Justification : Dans notre cas, aucun service nécessite de disponibilité critique. N'ayant aucun réel client, nos services doivent seulement être accessibles lors des démos. Il est tout de même préférable d'avoir un RTO, le plus court possible. Pour notre besoin, un RTO de 2h serait correct.
+- Ce RTO suppose que les sauvegardes sont disponibles localement ou sur un stockage accessible rapidement.
 
-## 5.2. Détection
+## 5.3. Détection
 
 Il est nécessaire d'avoir des outils dans les contre-mesures permettant la surveillance du trafic et la prévention d'intrusions.
 
-## 5.3. Réaction
+- **Centralisation des logs** via un outil de gestion (ex : rsyslog, Graylog, ELK).
+- **Système d’alertes en temps réel** configuré via Prometheus + Alertmanager.
+- **Utilisation de Fail2ban** avec notifications sur détection d’intrusions.
+- **Surveillance du trafic réseau** à l’aide d’un IDS comme Suricata ou Snort.
+- **Tests réguliers** de l'intégrité des fichiers critiques.
+
+> ChatGPT : il m'a aidé et permit de rédiger cette liste grâce à plusieurs exemples. 
+[Lien du prompt](https://chatgpt.com/share/682cc5d4-11b8-8008-8fb7-f3d59b7ecdbc)
+
+## 5.4. Réaction
 
 Cette étape n'est possible qu'après la détection de l'attaque. Cette procédure doit permettre la mobilisation des personnes et des outils nécessaires, en situation d’urgence. L’objectif est de minimiser les dégâts de l’attaque.
 
-## 5.4. Récupération
+### Étapes à suivre :
 
-En parallèle de l'étape de réaction, il est nécessaire de tout faire pour rétablir le bon fonctionnement de l'organisation. Cela peut s’effectuer par exemple en basculant sur des infrastructures de backup, ou en restaurant des sauvegardes pour remplacer des données perdues ou altérées.
+1. **Mobilisation immédiate de l’équipe**
+2. **Vérification de l’étendue de la panne** : est-ce une panne partielle ou totale ?
+3. **Contact de l’hébergeur** ou de l’équipe réseau si le problème est externe (DNS, routage, VPS down).
+4. **Basculement vers un plan de reprise**
+5. **Communication rapide** avec les utilisateurs concernés (mail, site statique, etc.) pour expliquer la situation et donner un ETA(Estimated Time of Attack).
+6. **Documentation de l'incident en parallèle** pour analyse post-mortem.
+
+
+
+## 5.5. Récupération
+
+En parallèle de l'étape de réaction, il est nécessaire de tout faire pour rétablir le bon fonctionnement de l'organisation. 
+
+- **Restauration des services** à partir des dernières sauvegardes.
+- **Déploiement des conteneurs / services** selon l’infrastructure prévue.
+- **Test des services critiques** : base de données, application web, système de mails.
+- **Validation fonctionnelle** complète avant réouverture aux utilisateurs.
+- **Mise à jour des journaux et documentation** post-incident.
 
 # 6.Evaluer et maintenir les contre-mesures
 
