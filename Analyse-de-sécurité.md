@@ -232,54 +232,29 @@
 
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 
-## 4.0. Général
+### Contre-mesures mises en place
 
-1. DDoS : Utilisation d’un reverse proxy / système anti-DDoS 
-2. Logiciel non-mis à jour : Mise en place de politique de mise à jour régulière 
+- Mises à jour régulières du système et des logiciels.
+- Installation et configuration de fail2ban pour bloquer les IP après plusieurs tentatives SSH infructueuses.
+- Utilisation de clés SSH pour l’accès, désactivation de l’authentification par mot de passe.
+- Configuration d’un pare-feu (ufw) limitant les ports ouverts au strict nécessaire.
+- Application de permissions restrictives sur les fichiers sensibles.
+- Mise en place du chiffrement TLS/SSL pour tous les services.
+- Suppression de l’usage direct du compte root ; création de comptes utilisateurs à privilèges limités.
 
-## 4.1. vps
+### Mesures à mettre en place
 
-1. Panne matérielle : Sauvegarde régulière, redondance
-2. Accès physique non autorisé : Hébergement en datacenter sécurisé (OVH) 
-3. Catastrophes naturelles : Sauvegardes géographiques / multi-datacenter  
-4. Défaillance de l'infrastructure de réseau : Plan de reprise réseau, supervision 
-5. Incidents de sécurité physique : Sauvegarde hors site, assurance, plan de reprise
+- Automatisation des procédures de restauration pour réduire le temps de récupération (RTO).
+- Centralisation des journaux (logs) et configuration d’alertes via des outils de supervision (Zabbix, Prometheus).
+- Élaboration et tests réguliers d’un plan de gestion des incidents.
+- Sauvegardes automatiques quotidiennes de la base de données via des scripts cron.
 
-> ChatGPT : Ne connaissant pas bien le monde de l'hebergement, ChatGPT à rédigé cette liste. [Lien du prompt](https://chatgpt.com/share/6801441b-281c-8012-8859-e461d682b4a1)
+### Risques résiduels
 
-## 4.2. Base de données
+- Possibilité d’exploitation de failles zero-day ou d’erreurs humaines.
+- Certaines données critiques ne sont pas encore incluses dans les sauvegardes actuelles.
+- Le temps de restauration peut dépasser 48 heures en cas de panne majeure.
 
-1. Exposition du port mariadb : Restriction du port, firewall 
-2. Mauvaise isolation inter-conteneur : Réseaux Docker personnalisés, segmentation 
-3. Identifiants stockés en clair : Variables d’environnement sécurisées, vault
-4. Volumes non sécurisés : Permissions strictes sur volumes, chiffrement
-5. Utilisation du compte root : Création d’utilisateurs dédiés à permissions minimales
-
-## 4.3. Mailbox 
-
-1. Volumes non sécurisés : Chiffrement des données, contrôle d’accès
-2. Open relay : Restriction du relay à IPs internes / authentification
-3. Comptes mail mal sécurisés : Politiques de mots de passe forts + MFA
-
-## 4.4. Service mail
-
-1. Absence de chiffrement : Configuration stricte TLS, forçage du STARTTLS
-2. Mauvaise configuration des protocoles SPF, DKIM ou DMARC : Outils de validation de configuration mail (Mail-tester, etc.)
-3. Abscence d'anti-spam (SpamAssassin) : Déploiement de SpamAssassin ou équivalent
-
-## 4.5. Services dns
-
-1. Injection d'informations falsifiées : Serveur DNS à jour + configuration stricte
-2. Tunnelling : Inspection DNS, filtrage applicatif
-3. Abscence de DNSSEC : Activer DNSSEC sur serveur + domaine
-4. Fuite d'informations par transfert de zone : Restriction des requêtes AXFR par IP
-
-## 4.6. Services web
-
-1. Mauvais contrôle d’accès : Contrôle IP, auth renforcée
-2. Failles cryptographiques : Audit des libs / ciphers / certificats
-3. Mauvaises configuration de sécurité : Scan régulier (Nessus, OpenVAS), durcissement
-4. Surveillance insuffisance : Centralisation logs, alerting, SIEM
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
