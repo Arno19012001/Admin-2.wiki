@@ -1,6 +1,6 @@
 # 0. Schéma réseau
 
-![image](https://github.com/user-attachments/assets/fa79b63b-d01d-4eec-a4d3-211be3a7ec36)
+![docker_networks-analyse_secu drawio](https://github.com/user-attachments/assets/f09346df-b4c6-4247-a3cb-c7b7fb86fe7c)
 
 # 1. Identifier les biens à protéger
 
