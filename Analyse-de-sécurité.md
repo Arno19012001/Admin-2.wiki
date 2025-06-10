@@ -2,6 +2,8 @@
 
 ![docker_networks-analyse_secu drawio](https://github.com/user-attachments/assets/f09346df-b4c6-4247-a3cb-c7b7fb86fe7c)
 
+> Docker stack utilise un système d'adressage dynamique ce qui fait que les adresses ip des conteneurs sur ce schéma étaient bonnes lors de la réalisation du schéma mais ne le sont peut-être plus aujourd'hui.
+
 # 1. Identifier les biens à protéger
 
 - Biens physiques 
@@ -234,13 +236,17 @@
 
 ### Contre-mesures mises en place
 
-- Mises à jour régulières du système et des logiciels.
+- Mises à jour régulières du système et des logiciels. Pour ce faire il suffit de se connecter au vps et de mettre à jour notre OS (debian). Pour les logiciels, il faut choisir une version plus récente des images utilisées dans les Dockerfile, de reconstruire les images et des redéployer les services.
 - Installation et configuration de fail2ban pour bloquer les IP après plusieurs tentatives SSH infructueuses.
-- Utilisation de clés SSH pour l’accès, désactivation de l’authentification par mot de passe.
+- Utilisation de clés SSH pour l’accès au vps et désactivation de l’authentification par mot de passe.
 - Configuration d’un pare-feu (ufw) limitant les ports ouverts au strict nécessaire.
-- Application de permissions restrictives sur les fichiers sensibles.
-- Mise en place du chiffrement TLS/SSL pour tous les services.
-- Suppression de l’usage direct du compte root ; création de comptes utilisateurs à privilèges limités.
+- Application du principe du moindre privilège. Celui-ci s'applique pour les comptes utilisateurs du vps et pour le compte d'accès à la db.
+- Mise en place du chiffrement TLS/SSL pour tous les services via le service web qui tourne sur une instance de nginx. Nginx permet à la fois d'héberger nos page web et de servir de reverse proxy à l'infrastructure. La configuration d'un certificat letsenrypt dessus suffit à protéger toute l'infrastructure via le protocole https (TLS/SSL) car tout le trafic passe par celui-ci.
+- Mise en place de DNSSEC pour le DNS pour contrer le cache poisoning.
+- Utilisation de Docker secrets dans notre stack woodytoys.
+- Utilisation de SPF DKIM et DMARC pour le serveur mail pour empêcher l'open relay.
+- Isolation des conteneurs par différents réseaux Docker. Seul notre conteneur web est accessible via internet. La base de donnée a été isolée dans un autre réseau que le service exposé.
+- On utilise un dépôt de code en ligne (Github) ce qui nous permet d'avoir un backup de la configuration de l'infrastructure en cas de problème.
 
 ### Mesures à mettre en place
 
@@ -302,7 +308,10 @@ Cette étape n'est possible qu'après la détection de l'attaque. Cette procédu
 1. **Mobilisation immédiate de l’équipe**
 2. **Vérification de l’étendue de la panne** : est-ce une panne partielle ou totale ?
 3. **Contact de l’hébergeur** ou de l’équipe réseau si le problème est externe (DNS, routage, VPS down).
-4. **Basculement vers un plan de reprise**
+4. **Basculement vers un plan de reprise**  
+   - **Failover automatique vs manuel** : déclencher le basculement de la base de données vers le replica en lecture/écriture, ou rediriger le trafic vers un backup hébergé dans une autre zone.  
+   - **Runbook précis** : suivre la procédure écrite (scripts d’activation d’une instance standby, mise à jour des enregistrements DNS, reconfiguration du load balancer).  
+   - **Validation post-failover** : effectuer des tests de bout en bout pour s’assurer que le service restauré fonctionne correctement (endpoints critiques, pages clés).
 5. **Communication rapide** avec les utilisateurs concernés (mail, site statique, etc.) pour expliquer la situation et donner un ETA(Estimated Time of Attack).
 6. **Documentation de l'incident en parallèle** pour analyse post-mortem.
 
